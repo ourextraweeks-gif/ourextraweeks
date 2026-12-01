@@ -508,7 +508,7 @@
   .deco { position: absolute; }
   .deco.tl { left: 30px; top: 30px; }
   .deco.br { right: 30px; bottom: 30px; }
-  .hero > *:not(.frame1):not(.frame2):not(.deco) { position: relative; }
+  .hero > *:not(.frame1):not(.frame2):not(.deco):not(.hero-snap) { position: relative; }
   .badge-row { display: flex; justify-content: flex-end; }
   .badge { background: #FFFFFF; color: #1A1A1A; font-size: clamp(11px, 3.2vw, 14px); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; border: 2px solid #1A1A1A; }
   .hero h1 { margin: 26px 0 16px; max-width: 780px; font-size: clamp(34px, 8vw, 56px); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em; }
@@ -559,6 +559,22 @@
   .sec-title { margin: 0 0 6px; font-size: clamp(30px, 7vw, 40px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
   .sec-sub { margin: 0 0 24px; color: #4A4A4A; font-size: 16px; font-weight: 600; }
   .wood { background-color: #E9D3A1; background-image: repeating-linear-gradient(90deg, rgba(120,80,30,0.08) 0 2px, transparent 2px 11px); }
+  .snap { margin: 0; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 6px; padding: 10px 10px 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); transform: rotate(var(--tilt, 0deg)); }
+  .snap img { display: block; width: 100%; height: auto; border-radius: 3px; background: #E9D3A1; }
+  .snap figcaption { margin-top: 7px; text-align: center; font-size: 14px; font-weight: 800; line-height: 1.25; color: #1A1A1A; }
+  .hero-snap { display: none; }
+  @media (min-width: 1060px) {
+    .hero .hero-snap { display: block; position: absolute; right: clamp(36px, 5vw, 56px); top: 128px; width: 290px; z-index: 1; }
+    .hero h1, .hero .lead { max-width: calc(100% - 330px); }
+  }
+  .about-grid { display: grid; gap: 28px; align-items: start; }
+  .snaps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 6px 4px; align-items: start; }
+  .snap-wide { display: none; }
+  @media (min-width: 1060px) { .snap-narrow { display: none; } .snap-wide { display: block; } }
+  @media (min-width: 900px) {
+    .about-grid { grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; }
+    .snaps { grid-template-columns: 1fr; gap: 22px; }
+  }
   .story { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: clamp(20px, 4vw, 32px); }
   .story p { margin: 0 0 12px; font-weight: 600; color: #2A2A2A; }
   .story p:last-child { margin-bottom: 0; }
@@ -698,6 +714,10 @@
     <svg class="deco tl" width="240" height="160" viewBox="0 0 240 160" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"><g transform="translate(40 40) scale(1.1)"><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(288)"/><circle r="3"/></g><path d="M120 30 c6 -10 18 -8 16 2 c-2 8 -12 8 -16 -2 Z"/></g></svg>
     <svg class="deco br" width="240" height="160" viewBox="0 0 240 160" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"><g transform="translate(200 120) scale(1.1)"><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(288)"/><circle r="3"/></g><path d="M110 120 c-6 -10 -18 -8 -16 2 c2 8 12 8 16 -2 Z"/><path d="M150 60 c-4 -11 -16 -11 -15 -1 c1 8 11 9 15 1 Z"/></g></svg>
     <div class="badge-row"><span class="badge">Now booking 2027 · 2026 sold out</span></div>
+    <figure class="snap hero-snap" style="--tilt: 4deg">
+      <img src="img/photos/westin-pool-sunset-760.jpg" width="760" height="570" fetchpriority="high" alt="Sunset through the palm trees over the pool at the Westin Ka'anapali Ocean Resort Villas">
+      <figcaption>Ka'anapali pool at sunset</figcaption>
+    </figure>
     <h1>Resort weeks, rented direct from the owners.</h1>
     <p class="lead">One- and two-bedroom villas at Westin and Garza Blanca resorts. We've been renting our extra weeks direct since 2016: no broker fees, and a real person behind every reply.</p>
     <div class="btns">
@@ -939,10 +959,26 @@
 
 <section class="section" id="about">
   <h2 class="sec-title">How we ended up with too much of a good thing</h2>
+  <div class="about-grid">
   <div class="story">
     <p>Over the years, our family and a close group of friends got a little carried away buying timeshare weeks at some genuinely spectacular resorts: Westin Ka'anapali on Maui, Westin Kierland in Scottsdale, and Garza Blanca in Puerto Vallarta, Cancún and Los Cabos. We love every one of them. The problem is, there are only so many weeks in a year.</p>
     <p>Rather than let these weeks sit unused, we rent them out to fellow travellers who want a luxury resort experience without the ownership commitment. You get a stunning one or two bedroom villa at a top-tier resort; we get to feel slightly better about our timeshare habit. Everyone wins.</p>
     <p>We handle the name-change paperwork and reservation transfer ourselves. No third-party broker fees, no markups. You're dealing directly with the owners, so communication is fast and personal.</p>
+  </div>
+  <div class="snaps">
+    <figure class="snap snap-narrow" style="--tilt: 3deg">
+      <img src="img/photos/westin-pool-sunset-760.jpg" width="760" height="570" loading="lazy" alt="Sunset through the palm trees over the pool at the Westin Ka'anapali Ocean Resort Villas">
+      <figcaption>Ka'anapali pool at sunset</figcaption>
+    </figure>
+    <figure class="snap" style="--tilt: -3deg">
+      <img src="img/photos/westin-villas-440.jpg" width="440" height="587" loading="lazy" alt="The villa buildings behind the koi ponds and palm trees at the Westin Ka'anapali">
+      <figcaption>The villas, Westin Ka'anapali</figcaption>
+    </figure>
+    <figure class="snap snap-wide" style="--tilt: 3deg">
+      <img src="img/photos/maui-ocean-view-640.jpg" width="640" height="472" loading="lazy" alt="Blue ocean and clouds over the mountains of a neighbouring island, seen from Maui">
+      <figcaption>Maui, summer 2022</figcaption>
+    </figure>
+  </div>
   </div>
 </section>
 
