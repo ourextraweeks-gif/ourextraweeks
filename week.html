@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics, container GTM-5VQ87FNS) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VQ87FNS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week details | Our Extra Weeks</title>
+<meta name="description" content="Villa, resort and booking details for one of our timeshare weeks for rent, direct from the owners." />
+<meta name="theme-color" content="#17798A" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Our Extra Weeks" />
+<meta property="og:title" content="Resort week for rent, direct from the owners" />
+<meta property="og:image" content="https://ourextraweeks.com/og-image.jpg?v=2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #F4F2EC; color: #1A1A1A; font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.6; color-scheme: light; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: #136674; }
+  a:hover { color: #0F5866; }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid #EDB443; outline-offset: 2px; }
+  .topnav { position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 2px solid #1A1A1A; }
+  .nav-inner { max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1A1A1A; font-size: 24px; font-weight: 900; letter-spacing: -0.01em; }
+  .brand:hover { color: #1A1A1A; }
+  .brand .x { color: #17798A; }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 16px; }
+  .nav-links a { color: #1A1A1A; text-decoration: none; }
+  .nav-links a:hover { color: #17798A; }
+  .nav-links a.nav-cta { background: #17798A; color: #FFFFFF; padding: 9px 18px; border-radius: 999px; border: 2px solid #1A1A1A; }
+  .nav-links a.nav-cta:hover { background: #136674; color: #FFFFFF; }
+  main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 24px) 56px; }
+  .back { display: inline-block; margin-bottom: 16px; font-weight: 800; }
+
+  .wk-card { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 0 #1A1A1A; }
+  .card-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 14px 22px; border-bottom: 2px solid #1A1A1A; background-color: #E9D3A1; background-image: repeating-linear-gradient(90deg, rgba(120,80,30,0.10) 0 2px, transparent 2px 11px); }
+  .card-place { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }
+  .wk-ref { font-size: 15px; font-weight: 900; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 999px; padding: 2px 12px; }
+  .wk-head { padding: clamp(20px, 4vw, 32px); display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; align-items: end; }
+  .wk-kicker { margin: 0 0 4px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #136674; }
+  h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .wk-resort { margin: 8px 0 2px; font-size: 19px; font-weight: 800; }
+  .wk-meta { margin: 0; font-size: 16px; font-weight: 600; color: #4A4A4A; }
+  .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 8px; }
+  .wk-buy { text-align: right; }
+  .wk-price { font-size: 36px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap; }
+  .wk-price .cur { font-size: 15px; font-weight: 800; }
+  .was-price { display: block; font-size: 17px; font-weight: 700; color: #6B6B6B; text-decoration: line-through; }
+  .was-price .cur { font-size: inherit; }
+  .per { font-size: 14px; font-weight: 700; color: #4A4A4A; }
+  .avail-badge { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; }
+  .booked-badge { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #9B2C2C; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; }
+  .wk-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px; font-weight: 900; font-size: 16px; text-decoration: none; border: 2px solid #1A1A1A; cursor: pointer; }
+  .btn-book { background: #17798A; color: #FFFFFF; box-shadow: 0 4px 0 #1A1A1A; flex: 1 1 220px; max-width: 360px; }
+  .btn-book:hover { background: #136674; color: #FFFFFF; }
+  .btn-plain { background: #FFFFFF; color: #1A1A1A; }
+  .btn-plain:hover { background: #F4F2EC; color: #1A1A1A; }
+
+  .wk-photos { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+  .wk-photos figure { margin: 0; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; overflow: hidden; }
+  .wk-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .wk-photos figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; }
+
+  .wk-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; align-items: start; }
+  .wk-panel { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: 20px 22px; }
+  .wk-panel h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+  .wk-panel ul { margin: 0; padding-left: 20px; font-size: 16px; font-weight: 600; color: #2A2A2A; }
+  .wk-panel li { margin: 4px 0; }
+  .wk-links { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed #1A1A1A; display: flex; flex-direction: column; gap: 8px; }
+  .wk-links-title { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #136674; }
+  .wk-links a, .wk-links span { font-weight: 900; font-size: 15px; }
+  .wk-links span { font-weight: 700; color: #3A3A3A; }
+  .rd-note { margin: 16px 0 0; font-size: 13.5px; font-style: italic; color: #4A4A4A; }
+
+  .wk-cta { margin-top: 28px; border-radius: 10px; border: 2px solid #1A1A1A; background: linear-gradient(180deg, #17798A 0%, #2A8466 50%, #3F7F22 100%); color: #FFFFFF; padding: clamp(24px, 5vw, 36px); }
+  .wk-cta h2 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 32px); font-weight: 900; line-height: 1.15; }
+  .wk-cta p { margin: 0 0 18px; font-weight: 600; }
+  .wk-cta a:not(.btn) { color: #FFFFFF; font-weight: 800; }
+  .btn-sun { background: #EDB443; color: #1A1A1A; box-shadow: 0 4px 0 #1A1A1A; }
+  .btn-sun:hover { color: #1A1A1A; background: #F2C25F; }
+  .state { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: 32px; text-align: center; font-weight: 700; }
+  .state h1 { font-size: 28px; margin-bottom: 8px; }
+  .copied { font-size: 14px; font-weight: 800; color: #2F5E12; align-self: center; }
+
+  footer { border-top: 2px solid #1A1A1A; background: #FFFFFF; }
+  .foot-inner { max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700; color: #3A3A3A; }
+  .foot-inner a { font-weight: 800; }
+  @media (max-width: 760px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .brand { font-size: 20px; }
+    .brand svg { width: 34px; height: 34px; }
+    .wk-head { grid-template-columns: 1fr; }
+    .wk-buy { text-align: left; }
+    .btn-book { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Our Extra Weeks home page"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/><circle cx="32" cy="27" r="10" fill="#EDB443" stroke="#1A1A1A" stroke-width="3"/><path d="M13 42 q4.75 -3.4 9.5 0 t9.5 0 t9.5 0 t9.5 0" fill="none" stroke="#17798A" stroke-width="3.4" stroke-linecap="round"/><path d="M20.5 49 q3.75 -3 7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3.4" stroke-linecap="round"/></svg><span>our<span class="x">extra</span>weeks</span></a>
+    <div class="nav-links">
+      <a href="/#listings">Available weeks</a>
+      <a href="/#faq">FAQ</a>
+      <a class="nav-cta" id="nav-book" href="/#contact">Book this week</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <a class="back" href="/#listings">← All available weeks</a>
+  <div id="wk-root" aria-live="polite"><div class="state">Loading week details…</div></div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>&copy; <span id="yr">2026</span> Our Extra Weeks · <a href="mailto:ourextraweeks@gmail.com">ourextraweeks@gmail.com</a> · <a href="/privacy.html">Privacy policy</a></span>
+    <span><a href="https://www.facebook.com/ourextraweeks" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/ourextraweeks/" target="_blank" rel="noopener">Instagram</a> · Also on <a href="https://www.tug2.com/resorts/resort/Westin-Ka-anapali-Ocean-Resort-Villas-North/classified-listing/306010" target="_blank" rel="noopener">TUG</a></span>
+  </div>
+</footer>
+
+<script src="/js/listings.js"></script>
+<script src="/js/resort-data.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const REF = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+const root = document.getElementById('wk-root');
+
+function list(items) { return `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; }
+
+function lookup(map, f) {
+  const base = f.key + '|' + roomTypeKey(f.roomDisplay);
+  const viewKey = String(f.view || '').toLowerCase().replace(/[^a-z]/g, '');
+  return map[base + '|' + viewKey] || map[base] || null;
+}
+
+function stateMsg(title, body) {
+  root.innerHTML = `<div class="state"><h1>${title}</h1><p>${body}</p></div>`;
+}
+
+function render(l) {
+  const f = listingFacts(l);
+  const villa = lookup(ROOM_DETAILS.villa, f) || [];
+  const resort = ROOM_DETAILS.resort[f.key] || [];
+  const links = lookup(ROOM_LINKS, f) || {};
+  const photos = lookup(PHOTOS, f) || PHOTOS[f.key] || [];
+  const site = RESORT_URL[f.key];
+  const book = bookUrl(f.ref);
+  const resortName = RESORT_NAME[f.key] || f.resort;
+  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`;
+
+  document.title = `${f.ref} · ${resortName} · ${f.dateStr} | Our Extra Weeks`;
+  document.getElementById('nav-book').href = f.available ? book : '/#request';
+  document.getElementById('nav-book').textContent = f.available ? 'Book this week' : 'Request dates';
+  let canon = document.querySelector('link[rel="canonical"]');
+  if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+  canon.href = 'https://ourextraweeks.com' + weekUrl(f.ref);
+
+  const roomLinks = [];
+  if (links.room) roomLinks.push(ext(links.room, links.roomLabel || 'Room details on the resort\'s site'));
+  if (links.floorPlan) roomLinks.push(ext(links.floorPlan, links.floorPlanLabel || 'Floor plan'));
+  else roomLinks.push(`<span>Floor plan: <a href="mailto:ourextraweeks@gmail.com?subject=${encodeURIComponent('Floor plan for ' + f.ref)}">ask us and we'll send it</a></span>`);
+
+  const buy = f.available
+    ? `${f.wasHTML ? `<span class="was-price">${f.wasHTML}</span>` : ''}<div class="wk-price">${f.priceHTML}</div><span class="per">for the full 7-night week</span><br><span class="avail-badge">Available</span>`
+    : `<span class="booked-badge">Booked</span>`;
+  const actions = f.available
+    ? `<a class="btn btn-book" href="${esc(book)}">Book this week</a><button type="button" class="btn btn-plain" id="copy-link">Copy link to this week</button><span class="copied" id="copied" hidden>Link copied</span>`
+    : `<a class="btn btn-book" href="/#listings">See available weeks</a><a class="btn btn-plain" href="/#request">Request your dates</a>`;
+
+  root.innerHTML = `
+    <article class="wk-card">
+      <div class="card-band"><span class="card-place">${flowerSvg(f.color)}${esc(f.place)}</span><span class="wk-ref">Ref: ${esc(f.ref)}</span></div>
+      <div class="wk-head">
+        <div>
+          <p class="wk-kicker">${f.available ? 'Week' : 'This week has been booked'} · ${esc(f.ref)}</p>
+          <h1>${esc(f.dateStr)}</h1>
+          <p class="wk-resort">${esc(f.resort)}${f.loc ? ` · ${esc(f.loc)}` : ''}</p>
+          <p class="wk-meta">${f.metaParts.map(esc).join(' · ')} · 7 nights</p>
+          ${f.promo && f.available ? `<div class="promo-badge">${esc(f.promo.label)} · ends ${esc(f.promo.ends)}</div>` : ''}
+        </div>
+        <div class="wk-buy">${buy}</div>
+        <div class="wk-actions">${actions}</div>
+      </div>
+    </article>
+    ${photos.length ? `<section class="wk-photos" aria-label="Photos">${photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy" />${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</section>` : ''}
+    <div class="wk-grid">
+      <section class="wk-panel">
+        <h2>In your villa</h2>
+        ${villa.length ? list(villa) : `<p>${esc(f.metaParts.join(' · '))}</p>`}
+        <div class="wk-links"><div class="wk-links-title">Room info &amp; floor plan</div>${roomLinks.join('')}</div>
+      </section>
+      <section class="wk-panel">
+        <h2>At the resort</h2>
+        ${resort.length ? list(resort) : ''}
+        ${site ? `<div class="wk-links"><div class="wk-links-title">Resort</div>${ext(site, 'Visit ' + resortName + '\'s website')}</div>` : ''}
+      </section>
+    </div>
+    <p class="rd-note">${esc(ROOM_DETAILS.note)}</p>
+    ${f.available ? `
+    <section class="wk-cta">
+      <h2>Ready to book ${esc(f.ref)}?</h2>
+      <p>${esc(f.dateStr)} at ${esc(resortName)}. Send us your details and we'll reply personally, usually within a day. Questions first? See the <a href="/#faq">FAQ</a> or email <a href="mailto:ourextraweeks@gmail.com?subject=${encodeURIComponent('Question about ' + f.ref)}">ourextraweeks@gmail.com</a>.</p>
+      <a class="btn btn-sun" href="${esc(book)}">Book this week</a>
+    </section>` : ''}`;
+
+  const copy = document.getElementById('copy-link');
+  if (copy) copy.addEventListener('click', async () => {
+    const url = 'https://ourextraweeks.com' + weekUrl(f.ref);
+    try { await navigator.clipboard.writeText(url); } catch (e) { window.prompt('Copy this link:', url); return; }
+    document.getElementById('copied').hidden = false;
+  });
+}
+
+(async function () {
+  if (!REF) { stateMsg('Which week?', 'Pick a week from our <a href="/#listings">available weeks</a> to see its details.'); return; }
+  let rows;
+  try { rows = await fetchSheets(); }
+  catch (e) { stateMsg('We couldn\'t load this week', `Please refresh, or email us at <a href="mailto:ourextraweeks@gmail.com?subject=${encodeURIComponent('Week ' + REF)}">ourextraweeks@gmail.com</a> and mention week ${esc(REF)}.`); return; }
+  const l = rows.find(r => String(r['ref'] || '').trim().toUpperCase() === REF);
+  if (!l) { stateMsg(`We couldn't find week ${esc(REF)}`, 'It may have been booked or renamed. See our <a href="/#listings">available weeks</a> or <a href="/#request">request your dates</a>.'); return; }
+  render(l);
+})();
+</script>
+</body>
+</html>
