@@ -614,11 +614,14 @@
   .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
   .avail-badge { margin-left: auto; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; align-self: center; }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .inquire-btn, .redweek-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
+  .inquire-btn, .redweek-btn, .resort-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
   .inquire-btn { background: #17798A; color: #FFFFFF; }
   .inquire-btn:hover { background: #136674; color: #FFFFFF; }
   .redweek-btn { background: #FFFFFF; color: #1A1A1A; }
   .redweek-btn:hover { background: #F4F2EC; color: #1A1A1A; }
+  .resort-btn { background: #FFFFFF; color: #1A1A1A; }
+  .resort-btn:hover { background: #F4F2EC; color: #1A1A1A; }
+  .clear-resort { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: #136674; text-decoration: underline; cursor: pointer; }
   .redweek-pending { flex: 1 1 120px; align-self: center; text-align: center; font-size: 13px; font-weight: 700; color: #4A4A4A; }
   .state-msg { grid-column: 1 / -1; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: 28px; text-align: center; font-weight: 700; margin: 0; }
   .after-grid { margin: 24px 0 0; font-weight: 600; }
@@ -738,7 +741,7 @@
               <div class="b-name">The Westin Kāʻanapali Ocean Resort Villas</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">26 oceanfront acres on Kāʻanapali Beach</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Over 1,100 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several resort pools and whirlpools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="kaan">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -753,7 +756,7 @@
               <div class="b-name">The Westin Kāʻanapali Ocean Resort Villas North</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">26 oceanfront acres on Kāʻanapali Beach</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Over 1,100 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several resort pools and whirlpools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="north">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -769,7 +772,7 @@
               <div class="b-name">The Westin Kierland Villas</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Desert resort in the Kierland community, next to golf</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Up to 1,400 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Resort pools, including one with a water slide</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/phxwk-the-westin-kierland-villas-scottsdale/overview/" target="_blank" rel="noopener" aria-label="The Westin Kierland Villas website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#request" data-resort-link="kier">Request your dates</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -784,7 +787,7 @@
               <div class="b-name">Garza Blanca Preserve Resort &amp; Spa</div>
               <div class="b-villa">1 &amp; 2-bedroom suites</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Jungle preserve on Banderas Bay, down to a white-sand beach</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">Spacious suites with a private terrace hot tub</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Infinity pools overlooking the bay</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Preserve Resort &amp; Spa website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="pv">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -799,7 +802,7 @@
               <div class="b-name">Garza Blanca Resort &amp; Spa Cancún</div>
               <div class="b-villa">All-suite resort</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Beachfront on Playa Mujeres, north of the Hotel Zone</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">All suites, from junior suites to swim-out suites</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several outdoor pools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://cancun.garzablancaresort.com/" target="_blank" rel="noopener" aria-label="Garza Blanca Resort &amp; Spa Cancún website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="cancun">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -839,7 +842,7 @@
               <div class="b-name">Garza Blanca Resort &amp; Spa Los Cabos</div>
               <div class="b-villa">Suites with kitchens</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Beachfront between San José del Cabo and Cabo San Lucas</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">Kitchen, living and dining area, two bathrooms</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Eight pools with a swim-up bar</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.garzablancaresort.com/los-cabos" target="_blank" rel="noopener" aria-label="Garza Blanca Resort &amp; Spa Los Cabos website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="cabos">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -862,7 +865,7 @@
         <div class="card-body">
           <div><div class="card-date">Feb 9 – Feb 16, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Island view · Premium Studio · 1 bath · sleeps 4</div><div class="promo-badge">Black Friday deal · ends Nov 30</div></div>
           <div class="card-foot"><span class="was-price">$2,195<span class="cur"> USD</span></span><span class="card-price">$1,500<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
   </div>
@@ -885,7 +888,7 @@
         <div class="card-body">
           <div><div class="card-date">Jul 31 – Aug 7, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$5,495<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -893,7 +896,7 @@
         <div class="card-body">
           <div><div class="card-date">Mar 13 – Mar 20, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$5,065<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -901,7 +904,7 @@
         <div class="card-body">
           <div><div class="card-date">Mar 20 – Mar 27, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$4,300<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -909,7 +912,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 18 – Dec 25, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -917,7 +920,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -925,7 +928,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -933,7 +936,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -941,7 +944,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
@@ -949,7 +952,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 1 Bedroom</div></div>
           <div class="card-foot"><span class="card-price">$5,600<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
 <!-- STATIC-LISTINGS:END -->
@@ -1181,6 +1184,16 @@ const DESTS = [['maui','Maui'],['az','Scottsdale'],['pv','Puerto Vallarta'],['ca
 const SOLDOUT_DESTS = { az: 'Sold out for 2027' };
 const PLACE = { maui: 'Maui', az: 'Scottsdale', pv: 'Puerto Vallarta', cancun: 'Cancún', cabos: 'Los Cabos' };
 const FLOWER = { maui: '#D8435B', az: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
+// Official resort sites (linked from each listing as "Resort info")
+const RESORT_URL = {
+  kaan: 'https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/',
+  north: 'https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/',
+  kier: 'https://www.marriott.com/en-us/hotels/phxwk-the-westin-kierland-villas-scottsdale/overview/',
+  pv: 'https://www.garzablancaresort.com/puerto-vallarta',
+  cancun: 'https://cancun.garzablancaresort.com/',
+  cabos: 'https://www.garzablancaresort.com/los-cabos'
+};
+const RESORT_NAME = { kaan: 'The Westin Kāʻanapali Ocean Resort Villas', north: 'The Westin Kāʻanapali Ocean Resort Villas North', kier: 'The Westin Kierland Villas', pv: 'Garza Blanca Puerto Vallarta', cancun: 'Garza Blanca Cancún', cabos: 'Garza Blanca Los Cabos' };
 const FLOWER_BY_RESORT = { kaan: '#D8435B', north: '#EE7B30', kier: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
 
 function esc(s) {
@@ -1282,7 +1295,7 @@ function resortKey(l) {
 const SOLD_OUT_YEARS = ['2026'];
 
 let allListings = [];
-let activeFilters = { dest: 'all', month: 'all' };
+let activeFilters = { dest: 'all', month: 'all', resort: 'all' };
 
 async function loadListings() {
   try {
@@ -1345,13 +1358,16 @@ function updateStickers() {
       if (n) badge.textContent = n + (n === 1 ? ' week' : ' weeks');
       const ribbon = el.querySelector('.soldout-ribbon');
       if (ribbon) ribbon.hidden = !!n;
+      const wk = el.querySelector('.b-weeks');
+      if (wk) { wk.textContent = n ? 'See available weeks' : 'Request your dates'; wk.setAttribute('href', n ? '#listings' : '#request'); }
     }
   });
   document.getElementById('resort-count').textContent = Object.keys(counts).length;
 }
 
 function matches(l) {
-  const { dest, month } = activeFilters;
+  const { dest, month, resort } = activeFilters;
+  if (resort !== 'all' && resortKey(l) !== resort) return false;
   if (dest !== 'all' && DEST_OF[resortKey(l)] !== dest) return false;
   if (month !== 'all' && getMonth(l) !== parseInt(month)) return false;
   return true;
@@ -1379,8 +1395,12 @@ function render() {
   document.getElementById('avail-count').textContent = allListings.length;
 
   const anyActive = Object.values(activeFilters).some(v => v !== 'all');
-  document.getElementById('result-count').textContent = anyActive
-    ? `${visible.length} listing${visible.length !== 1 ? 's' : ''} match your filters` : '';
+  const rc = document.getElementById('result-count');
+  if (activeFilters.resort !== 'all') {
+    rc.innerHTML = `${visible.length} week${visible.length !== 1 ? 's' : ''} at ${esc(RESORT_NAME[activeFilters.resort] || '')} · <button type="button" class="clear-resort">Show all resorts</button>`;
+  } else {
+    rc.textContent = anyActive ? `${visible.length} listing${visible.length !== 1 ? 's' : ''} match your filters` : '';
+  }
 
   const sel = document.getElementById('f-week');
   sel.innerHTML = '<option value="">Select a week you\'re interested in…</option>';
@@ -1422,6 +1442,8 @@ function cardHTML(l) {
     const rwLower = redweek.toLowerCase();
     const notPosted = rwLower.includes('not posted') || rwLower.includes('not yet');
     const redweekBtn = ''; // RedWeek links are sent on request, not shown on the site
+    const rUrl = RESORT_URL[resortKey(l)];
+    const resortBtn = rUrl ? `<a class="resort-btn" href="${esc(rUrl)}" target="_blank" rel="noopener" aria-label="${esc(RESORT_NAME[resortKey(l)] || 'Resort')} website (opens in a new tab)">Resort info ↗</a>` : '';
     const meta = [l['view'], roomDisplay, bath ? `${bath} bath` : '', occupancy ? `sleeps ${occupancy}` : ''].filter(Boolean).map(esc).join(' · ');
     return `
       <div class="card">
@@ -1433,7 +1455,7 @@ function cardHTML(l) {
             <div class="card-meta">${meta}</div>${promoBadge}
           </div>
           <div class="card-foot">${wasPrice}<span class="card-price">${price}</span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(weekVal)}">Inquire</button>${redweekBtn}</div>
+          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(weekVal)}">Inquire</button>${resortBtn}${redweekBtn}</div>
         </div>
       </div>`;
 }
@@ -1441,8 +1463,27 @@ function cardHTML(l) {
 document.getElementById('dest-filters').addEventListener('click', e => {
   const b = e.target.closest('[data-dest]'); if (!b) return;
   activeFilters.dest = b.dataset.dest;
+  activeFilters.resort = 'all';
   document.querySelectorAll('[data-dest]').forEach(x => x.classList.toggle('active', x === b));
   render();
+});
+function setResortFilter(key) {
+  activeFilters.resort = key;
+  activeFilters.dest = 'all';
+  document.querySelectorAll('[data-dest]').forEach(x => x.classList.toggle('active', x.dataset.dest === 'all'));
+  render();
+}
+// Sticker back: "See available weeks" shows just that resort's weeks
+document.querySelectorAll('.b-weeks').forEach(a => a.addEventListener('click', e => {
+  const flip = a.closest('.flip');
+  if (flip) setFlip(flip, false);
+  if (a.getAttribute('href') !== '#listings' || !allListings.length) return; // static fallback or sold out: plain jump
+  e.preventDefault();
+  setResortFilter(a.dataset.resortLink);
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+}));
+document.getElementById('result-count').addEventListener('click', e => {
+  if (e.target.closest('.clear-resort')) setResortFilter('all');
 });
 document.getElementById('month-filters').addEventListener('click', e => {
   const b = e.target.closest('[data-month]'); if (!b) return;
