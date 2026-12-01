@@ -80,7 +80,7 @@
     "@type": "Offer",
     "name": "Premium studio island view villa, Westin Ka'anapali Ocean Resort Villas North, Feb 9 – Feb 16, 2027",
     "sku": "2027-S1",
-    "price": 2195,
+    "price": 2038,
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
     "availabilityStarts": "2027-02-09",
@@ -400,7 +400,7 @@
    "name": "Are there taxes or fees on top of the price?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Your price covers the full week's rent. Each resort collects its own government taxes at check-in or check-out, paid directly to the resort: Westin Ka'anapali (Maui), 2-bedroom villas: Hawaii's transient accommodations tax on timeshare stays, currently about US$35–40 per night (roughly US$250–270 for the week). Westin Ka'anapali North, premium studio: the same Hawaii tax, about US$15–20 per night (roughly US$105–140 for the week). Westin Kierland (Scottsdale): no resort fee. The resort may add a small Arizona room tax at checkout, about US$10 per night. Garza Blanca (Puerto Vallarta): Jalisco state lodging tax (3–4%, based on the resort's own room rate) plus a tourism fee of about US$25 per stay. These amounts are set by the resorts and governments and can change. We'll confirm the current figure for your week before you book."
+    "text": "Your price covers the full week's rent. Each resort collects its own government taxes at check-in or check-out, paid directly to the resort: Westin Ka'anapali (Maui), 2-bedroom villas: Hawaii's transient accommodations tax on timeshare stays, currently about US$35–40 per night (roughly US$250–270 for the week). Westin Ka'anapali North, premium studio: the same Hawaii tax, about US$15–20 per night (roughly US$105–140 for the week). Westin Kierland (Scottsdale): no resort fee. The resort may add a small Arizona room tax at checkout, about US$10 per night. Garza Blanca (Puerto Vallarta): Jalisco state lodging tax (3–4%, based on the resort's own room rate) plus a tourism fee of about US$25 per stay and a daily service fee of about US$6 per night (1-bedroom) or US$8 per night (2-bedroom). The resort's guest name-change fee is already included in your price. These amounts are set by the resorts and governments and can change. We'll confirm the current figure for your week before you book."
    }
   },
   {
@@ -437,10 +437,26 @@
   },
   {
    "@type": "Question",
+   "name": "Can I change the guest name on my booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Once your reservation is in your name, we can rebook it under another guest's name for a US$100 resort rebooking fee plus a US$200 admin fee (US$300 in total), paid before we make the change. The dates, resort and villa stay the same, and the booking is still final, with no cancellations or refunds."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "What are the villas like?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "One- and two-bedroom resort villas with full resort amenities. Two-bedroom villas at the Westin resorts sleep up to 8 and have a full kitchen and in-unit washer and dryer. Any fees the resort itself charges at check-in, such as Hawaii state occupancy fees, are separate and paid to the resort."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do Garza Blanca suites really have more bathrooms than bedrooms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. At Garza Blanca Puerto Vallarta the 1-bedroom suite has 2 bathrooms: the main bathroom (whirlpool tub, separate shower, walk-in closet) plus a second bathroom off the hall, handy for whoever sleeps on the sofa bed. The 2-bedroom suite has 3: one for each bedroom plus one off the hall. That's from the resort's suite descriptions and floor plans at the time of booking; layouts can vary, so we'll confirm for your week."
    }
   },
   {
@@ -613,12 +629,24 @@
   .was-price { font-size: 16px; font-weight: 700; color: #6B6B6B; text-decoration: line-through; }
   .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
   .avail-badge { margin-left: auto; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; align-self: center; }
+  .room-details { border-top: 1.5px solid #1A1A1A; padding-top: 10px; }
+  .room-details summary { cursor: pointer; font-weight: 900; font-size: 14px; color: #136674; list-style: none; display: flex; justify-content: space-between; }
+  .room-details summary::-webkit-details-marker { display: none; }
+  .room-details summary::after { content: '+'; font-size: 18px; line-height: 1; }
+  .room-details[open] summary::after { content: '–'; }
+  .rd-label { margin: 10px 0 4px; font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #136674; }
+  .room-details ul { margin: 0; padding-left: 18px; font-size: 14px; font-weight: 600; color: #3A3A3A; }
+  .room-details li { margin: 2px 0; }
+  .rd-note { margin: 10px 0 0; font-size: 12.5px; font-style: italic; color: #4A4A4A; }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .inquire-btn, .redweek-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
+  .inquire-btn, .redweek-btn, .resort-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
   .inquire-btn { background: #17798A; color: #FFFFFF; }
   .inquire-btn:hover { background: #136674; color: #FFFFFF; }
   .redweek-btn { background: #FFFFFF; color: #1A1A1A; }
   .redweek-btn:hover { background: #F4F2EC; color: #1A1A1A; }
+  .resort-btn { background: #FFFFFF; color: #1A1A1A; }
+  .resort-btn:hover { background: #F4F2EC; color: #1A1A1A; }
+  .clear-resort { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: #136674; text-decoration: underline; cursor: pointer; }
   .redweek-pending { flex: 1 1 120px; align-self: center; text-align: center; font-size: 13px; font-weight: 700; color: #4A4A4A; }
   .state-msg { grid-column: 1 / -1; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: 28px; text-align: center; font-weight: 700; margin: 0; }
   .after-grid { margin: 24px 0 0; font-weight: 600; }
@@ -738,7 +766,7 @@
               <div class="b-name">The Westin Kāʻanapali Ocean Resort Villas</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">26 oceanfront acres on Kāʻanapali Beach</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Over 1,100 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several resort pools and whirlpools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="kaan">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -753,7 +781,7 @@
               <div class="b-name">The Westin Kāʻanapali Ocean Resort Villas North</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">26 oceanfront acres on Kāʻanapali Beach</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Over 1,100 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several resort pools and whirlpools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="north">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -769,7 +797,7 @@
               <div class="b-name">The Westin Kierland Villas</div>
               <div class="b-villa">2-bedroom villa · sleeps 8</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Desert resort in the Kierland community, next to golf</div></div><div class="b-row"><div class="b-label">Villa</div><div class="b-text">Up to 1,400 sq ft, full kitchen, washer and dryer</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Resort pools, including one with a water slide</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.marriott.com/en-us/hotels/phxwk-the-westin-kierland-villas-scottsdale/overview/" target="_blank" rel="noopener" aria-label="The Westin Kierland Villas website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#request" data-resort-link="kier">Request your dates</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -784,7 +812,7 @@
               <div class="b-name">Garza Blanca Preserve Resort &amp; Spa</div>
               <div class="b-villa">1 &amp; 2-bedroom suites</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Jungle preserve on Banderas Bay, down to a white-sand beach</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">Spacious suites with a private terrace hot tub</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Infinity pools overlooking the bay</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Preserve Resort &amp; Spa website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="pv">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -799,7 +827,7 @@
               <div class="b-name">Garza Blanca Resort &amp; Spa Cancún</div>
               <div class="b-villa">All-suite resort</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Beachfront on Playa Mujeres, north of the Hotel Zone</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">All suites, from junior suites to swim-out suites</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Several outdoor pools</div></div>
-              <div class="b-actions"><a class="b-site" href="https://cancun.garzablancaresort.com/" target="_blank" rel="noopener" aria-label="Garza Blanca Resort &amp; Spa Cancún website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="cancun">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -839,7 +867,7 @@
               <div class="b-name">Garza Blanca Resort &amp; Spa Los Cabos</div>
               <div class="b-villa">Suites with kitchens</div>
               <div class="b-row"><div class="b-label">Setting</div><div class="b-text">Beachfront between San José del Cabo and Cabo San Lucas</div></div><div class="b-row"><div class="b-label">Suite</div><div class="b-text">Kitchen, living and dining area, two bathrooms</div></div><div class="b-row"><div class="b-label">Pools</div><div class="b-text">Eight pools with a swim-up bar</div></div>
-              <div class="b-actions"><a class="b-site" href="https://www.garzablancaresort.com/los-cabos" target="_blank" rel="noopener" aria-label="Garza Blanca Resort &amp; Spa Los Cabos website (opens in a new tab)">Resort website ↗</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
+              <div class="b-actions"><a class="b-site b-weeks" href="#listings" data-resort-link="cabos">See available weeks</a><button type="button" class="flipback" aria-label="Flip back to the sticker">↺</button></div>
             </div>
           </div>
         </div>
@@ -854,17 +882,9 @@
   <div class="stat"><div class="v">1 &amp; 2 BR</div><div class="l">villas, full kitchens</div></div>
 </div>
 
-<section class="section deal-section" id="deals">
-  <div class="deal-banner"><strong id="deal-title">Black Friday Deal</strong><span id="deal-ends">Ends Nov 30</span></div>
+<section class="section deal-section" id="deals" hidden>
+  <div class="deal-banner"><strong id="deal-title">Deal</strong><span id="deal-ends"></span></div>
   <div class="listing-grid" id="deal-grid">
-      <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-S1</span></div>
-        <div class="card-body">
-          <div><div class="card-date">Feb 9 – Feb 16, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Island view · Premium Studio · 1 bath · sleeps 4</div><div class="promo-badge">Black Friday deal · ends Nov 30</div></div>
-          <div class="card-foot"><span class="was-price">$2,195<span class="cur"> USD</span></span><span class="card-price">$1,500<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire</a></div>
-        </div>
-      </article>
   </div>
 </section>
 
@@ -879,77 +899,95 @@
   <p class="result-count" id="result-count"></p>
   <div class="listing-grid" id="grid">
 <!-- STATIC-LISTINGS:START -->
+      <article class="card">
+        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-S1</span></div>
+        <div class="card-body">
+          <div><div class="card-date">Feb 9 – Feb 16, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Island view · Premium Studio · 1 bath · sleeps 4</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>Premium studio: king bed and a sofa sitting area in one room, sleeps 4</li><li>Bathroom with a whirlpool tub and a separate shower</li><li>Kitchenette for light cooking</li><li>Washer and dryer in the studio</li><li>Lanai with a small table and chairs</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
+          <div class="card-foot"><span class="card-price">$2,038<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
+        </div>
+      </article>
       
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D1</span></div>
         <div class="card-body">
           <div><div class="card-date">Jul 31 – Aug 7, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$5,495<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#D8435B" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D2</span></div>
         <div class="card-body">
           <div><div class="card-date">Mar 13 – Mar 20, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$5,065<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#D8435B" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D4</span></div>
         <div class="card-body">
           <div><div class="card-date">Mar 20 – Mar 27, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$4,300<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#D8435B" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D8</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 18 – Dec 25, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#D8435B" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D9</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D10</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>No resort fee; parking is extra</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D11</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom oceanfront beach suite with a large wraparound terrace</li><li>King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6</li><li>3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet</li><li>Full gourmet kitchen with granite and marble counters, plus a dining room</li><li>Washer and dryer</li><li>Terrace with an oversized hammock, dining table and loungers</li><li>Air conditioning, ceiling fans and flat-screen TVs</li><li>Wi-Fi included, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine (15th floor of Hotel Mousai) and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar</li><li>Hotel Mousai&#x27;s NOI, DAO and Hiroshi restaurants and Rooftop lounge (adults only, reservations needed)</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>All-inclusive plans available to buy, with or without alcohol</li><li>Underground and valet parking; babysitting by arrangement</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D12</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>2-bedroom oceanfront beach suite with a large wraparound terrace</li><li>King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6</li><li>3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet</li><li>Full gourmet kitchen with granite and marble counters, plus a dining room</li><li>Washer and dryer</li><li>Terrace with an oversized hammock, dining table and loungers</li><li>Air conditioning, ceiling fans and flat-screen TVs</li><li>Wi-Fi included, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine (15th floor of Hotel Mousai) and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar</li><li>Hotel Mousai&#x27;s NOI, DAO and Hiroshi restaurants and Rooftop lounge (adults only, reservations needed)</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>All-inclusive plans available to buy, with or without alcohol</li><li>Underground and valet parking; babysitting by arrangement</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D13</span></div>
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 1 Bedroom</div></div>
+          <details class="room-details"><summary>Villa &amp; resort details</summary><div class="rd-label">In your villa</div><ul><li>1-bedroom oceanfront suite, 1,545 sq ft</li><li>King bed plus a sofa bed in the living room, sleeps 4</li><li>2 bathrooms: the main one has a whirlpool tub, a separate shower and a walk-in closet; a second bathroom is off the hall</li><li>Full gourmet kitchen with stainless steel appliances, plus a dining room</li><li>Washer and dryer</li><li>Private terrace with an oversized hammock and dining table</li><li>Air conditioning, ceiling fans and flat-screen TV</li><li>Wi-Fi included, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine (15th floor of Hotel Mousai) and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar</li><li>Hotel Mousai&#x27;s NOI, DAO and Hiroshi restaurants and Rooftop lounge (adults only, reservations needed)</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>All-inclusive plans available to buy, with or without alcohol</li><li>Underground and valet parking; babysitting by arrangement</li></ul><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.</p></details>
           <div class="card-foot"><span class="card-price">$5,600<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire</a><a class="resort-btn" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Resort info ↗</a></div>
         </div>
       </article>
 <!-- STATIC-LISTINGS:END -->
@@ -1007,12 +1045,14 @@
 <!-- FAQ-ITEMS:START -->
       <details class="faq-item"><summary>Can I rent a Westin Ka&#x27;anapali, Westin Kierland or Garza Blanca timeshare week directly from the owner?</summary><p>Yes. Our Extra Weeks is a family and a small group of friends who own timeshare weeks at the Westin Ka&#x27;anapali Ocean Resort Villas and Villas North (Maui), the Westin Kierland Villas (Scottsdale), and Garza Blanca (Puerto Vallarta, Cancún and Los Cabos). We have been renting the weeks we can&#x27;t use directly to travellers since 2016, with no broker fees, and we transfer the reservation into your name with the resort.</p></details>
       <details class="faq-item"><summary>How much does a week cost?</summary><p>It depends on the week, resort and dates. Prices are for the whole 7-night week in US dollars. Check the available weeks on this page for current dates and prices.</p></details>
-      <details class="faq-item"><summary>Are there taxes or fees on top of the price?</summary><p>Your price covers the full week&#x27;s rent. Each resort collects its own government taxes at check-in or check-out, paid directly to the resort:</p><ul class="faq-list"><li><strong>Westin Ka&#x27;anapali (Maui), 2-bedroom villas:</strong> Hawaii&#x27;s transient accommodations tax on timeshare stays, currently about US$35–40 per night (roughly US$250–270 for the week).</li><li><strong>Westin Ka&#x27;anapali North, premium studio:</strong> the same Hawaii tax, about US$15–20 per night (roughly US$105–140 for the week).</li><li><strong>Westin Kierland (Scottsdale):</strong> no resort fee. The resort may add a small Arizona room tax at checkout, about US$10 per night.</li><li><strong>Garza Blanca (Puerto Vallarta):</strong> Jalisco state lodging tax (3–4%, based on the resort&#x27;s own room rate) plus a tourism fee of about US$25 per stay.</li></ul><p>These amounts are set by the resorts and governments and can change. We&#x27;ll confirm the current figure for your week before you book.</p></details>
+      <details class="faq-item"><summary>Are there taxes or fees on top of the price?</summary><p>Your price covers the full week&#x27;s rent. Each resort collects its own government taxes at check-in or check-out, paid directly to the resort:</p><ul class="faq-list"><li><strong>Westin Ka&#x27;anapali (Maui), 2-bedroom villas:</strong> Hawaii&#x27;s transient accommodations tax on timeshare stays, currently about US$35–40 per night (roughly US$250–270 for the week).</li><li><strong>Westin Ka&#x27;anapali North, premium studio:</strong> the same Hawaii tax, about US$15–20 per night (roughly US$105–140 for the week).</li><li><strong>Westin Kierland (Scottsdale):</strong> no resort fee. The resort may add a small Arizona room tax at checkout, about US$10 per night.</li><li><strong>Garza Blanca (Puerto Vallarta):</strong> Jalisco state lodging tax (3–4%, based on the resort&#x27;s own room rate) plus a tourism fee of about US$25 per stay and a daily service fee of about US$6 per night (1-bedroom) or US$8 per night (2-bedroom). The resort&#x27;s guest name-change fee is already included in your price.</li></ul><p>These amounts are set by the resorts and governments and can change. We&#x27;ll confirm the current figure for your week before you book.</p></details>
       <details class="faq-item"><summary>Is booking direct cheaper than RedWeek?</summary><p>Usually, yes. Some of our weeks are also listed on RedWeek, where renters pay RedWeek&#x27;s service fee on top of the rental price, so booking direct is usually cheaper. If you&#x27;d rather book through RedWeek, for example to pay by credit card or for its booking protection, ask us and we&#x27;ll send you the link for your week.</p></details>
       <details class="faq-item"><summary>How does booking work?</summary><p>Send an inquiry. We send a rental agreement to sign and need your full legal name, address as shown on your ID, email and phone number, because the resort checks photo ID at check-in. A 50% deposit is due when you sign. We then put the reservation in your name with the resort and send you the confirmation (you can call the resort to verify). The balance is due once the reservation is in your name.</p></details>
       <details class="faq-item"><summary>How do I pay?</summary><p>By Zelle, Interac e-Transfer (we provide the Canadian dollar equivalent) or PayPal Friends &amp; Family. All amounts are in US dollars, and any transaction fees are paid by the payer.</p></details>
       <details class="faq-item"><summary>What is the cancellation policy?</summary><p>All bookings are final. There are no cancellations or refunds once the reservation has been transferred into your name.</p></details>
+      <details class="faq-item"><summary>Can I change the guest name on my booking?</summary><p>Yes. Once your reservation is in your name, we can rebook it under another guest&#x27;s name for a US$100 resort rebooking fee plus a US$200 admin fee (US$300 in total), paid before we make the change. The dates, resort and villa stay the same, and the booking is still final, with no cancellations or refunds.</p></details>
       <details class="faq-item"><summary>What are the villas like?</summary><p>One- and two-bedroom resort villas with full resort amenities. Two-bedroom villas at the Westin resorts sleep up to 8 and have a full kitchen and in-unit washer and dryer. Any fees the resort itself charges at check-in, such as Hawaii state occupancy fees, are separate and paid to the resort.</p></details>
+      <details class="faq-item"><summary>Do Garza Blanca suites really have more bathrooms than bedrooms?</summary><p>Yes. At Garza Blanca Puerto Vallarta the 1-bedroom suite has 2 bathrooms: the main bathroom (whirlpool tub, separate shower, walk-in closet) plus a second bathroom off the hall, handy for whoever sleeps on the sofa bed. The 2-bedroom suite has 3: one for each bedroom plus one off the hall. That's from the resort's suite descriptions and floor plans at the time of booking; layouts can vary, so we'll confirm for your week.</p></details>
       <details class="faq-item"><summary>Is 2026 available?</summary><p>No, 2026 is sold out. We are now booking 2027. Our 2027 Westin Kierland (Scottsdale) weeks are also sold out.</p></details>
       <details class="faq-item"><summary>What if I don&#x27;t see the dates I want?</summary><p>Use the request form on this page or email ourextraweeks@gmail.com with the resort and week you want. We usually secure weeks about a year ahead, so we can&#x27;t promise specific dates, but we&#x27;ll check.</p></details>
       <details class="faq-item"><summary>Can a travel agent book for a client?</summary><p>Yes. Travel agents and resellers can book a week on behalf of a client; we hold the reservation and update the guest name once confirmed.</p></details>
@@ -1069,6 +1109,101 @@
   </div>
 </footer>
 
+<script type="application/json" id="room-details-data">
+{
+ "note": "Details are from the resort's information at the time of booking and are a guide only. Resorts can change amenities, fees and layouts, so check with the resort for the latest.",
+ "villa": {
+  "kaan|2br": [
+   "2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft",
+   "2 king beds and 2 queen sofa beds, sleeps 8",
+   "2 bathrooms; the main bath has a separate whirlpool tub and shower",
+   "Full kitchen, plus a kitchenette in the studio side",
+   "Washer and dryer in the villa",
+   "Furnished lanai or balcony",
+   "Free Wi-Fi"
+  ],
+  "north|2br": [
+   "2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft",
+   "2 king beds and 2 queen sofa beds, sleeps 8",
+   "2 bathrooms; the main bath has a separate whirlpool tub and shower",
+   "Full kitchen, plus a kitchenette in the studio side",
+   "Washer and dryer in the villa",
+   "Furnished lanai or balcony",
+   "Free Wi-Fi"
+  ],
+  "north|studio": [
+   "Premium studio: king bed and a sofa sitting area in one room, sleeps 4",
+   "Bathroom with a whirlpool tub and a separate shower",
+   "Kitchenette for light cooking",
+   "Washer and dryer in the studio",
+   "Lanai with a small table and chairs",
+   "Free Wi-Fi"
+  ],
+  "pv|1br": [
+   "1-bedroom oceanfront suite, 1,545 sq ft",
+   "King bed plus a sofa bed in the living room, sleeps 4",
+   "2 bathrooms: the main one has a whirlpool tub, a separate shower and a walk-in closet; a second bathroom is off the hall",
+   "Full gourmet kitchen with stainless steel appliances, plus a dining room",
+   "Washer and dryer",
+   "Private terrace with an oversized hammock and dining table",
+   "Air conditioning, ceiling fans and flat-screen TV",
+   "Wi-Fi included, safe, daily housekeeping",
+   "The resort assigns the exact suite and building at check-in"
+  ],
+  "pv|2br": [
+   "2-bedroom oceanfront beach suite with a large wraparound terrace",
+   "King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6",
+   "3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet",
+   "Full gourmet kitchen with granite and marble counters, plus a dining room",
+   "Washer and dryer",
+   "Terrace with an oversized hammock, dining table and loungers",
+   "Air conditioning, ceiling fans and flat-screen TVs",
+   "Wi-Fi included, safe, daily housekeeping",
+   "The resort assigns the exact suite and building at check-in"
+  ],
+  "pv|2br|panoramic": [
+   "2-bedroom Panoramic suite, 3,229 sq ft, with views over Banderas Bay and the Sierra Madre (not oceanfront)",
+   "King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6",
+   "3 bathrooms: one for each bedroom plus one off the foyer; the main bath has a soaking tub, a separate shower and dual vanities",
+   "Private terrace off the main bedroom with its own hot tub",
+   "Wraparound terrace with an oversized hammock, dining table and loungers",
+   "Full kitchen with a granite island, pantry and laundry area",
+   "Flat-screen TV in each bedroom, Wi-Fi included",
+   "The resort assigns the exact suite and building at check-in"
+  ]
+ },
+ "resort": {
+  "kaan": [
+   "On Kāʻanapali Beach, set in 26 acres of gardens",
+   "Two heated oceanfront pools with waterfalls and whirlpools",
+   "Kids' pool area and a kids' club (fee)",
+   "Spa Helani and a WestinWORKOUT fitness studio",
+   "Lighted tennis courts",
+   "Restaurants and markets on site",
+   "No resort fee; parking is extra"
+  ],
+  "north": [
+   "On North Kāʻanapali Beach, set in 26 acres of gardens",
+   "Pools with waterfalls and a waterslide, plus whirlpools",
+   "Kids' pool area",
+   "WestinWORKOUT fitness studio",
+   "Kai Ala Market and a restaurant on site",
+   "Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas",
+   "No resort fee; parking is extra"
+  ],
+  "pv": [
+   "White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport",
+   "Infinity pools and heated outdoor whirlpools",
+   "Spa Imagine (15th floor of Hotel Mousai) and an ocean-view gym",
+   "Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar",
+   "Hotel Mousai's NOI, DAO and Hiroshi restaurants and Rooftop lounge (adults only, reservations needed)",
+   "Room service 7 am to 11 pm and a 24-hour concierge",
+   "All-inclusive plans available to buy, with or without alcohol",
+   "Underground and valet parking; babysitting by arrangement"
+  ]
+ }
+}
+</script>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -1181,6 +1316,16 @@ const DESTS = [['maui','Maui'],['az','Scottsdale'],['pv','Puerto Vallarta'],['ca
 const SOLDOUT_DESTS = { az: 'Sold out for 2027' };
 const PLACE = { maui: 'Maui', az: 'Scottsdale', pv: 'Puerto Vallarta', cancun: 'Cancún', cabos: 'Los Cabos' };
 const FLOWER = { maui: '#D8435B', az: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
+// Official resort sites (linked from each listing as "Resort info")
+const RESORT_URL = {
+  kaan: 'https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/',
+  north: 'https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/',
+  kier: 'https://www.marriott.com/en-us/hotels/phxwk-the-westin-kierland-villas-scottsdale/overview/',
+  pv: 'https://www.garzablancaresort.com/puerto-vallarta',
+  cancun: 'https://cancun.garzablancaresort.com/',
+  cabos: 'https://www.garzablancaresort.com/los-cabos'
+};
+const RESORT_NAME = { kaan: 'The Westin Kāʻanapali Ocean Resort Villas', north: 'The Westin Kāʻanapali Ocean Resort Villas North', kier: 'The Westin Kierland Villas', pv: 'Garza Blanca Puerto Vallarta', cancun: 'Garza Blanca Cancún', cabos: 'Garza Blanca Los Cabos' };
 const FLOWER_BY_RESORT = { kaan: '#D8435B', north: '#EE7B30', kier: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
 
 function esc(s) {
@@ -1282,7 +1427,7 @@ function resortKey(l) {
 const SOLD_OUT_YEARS = ['2026'];
 
 let allListings = [];
-let activeFilters = { dest: 'all', month: 'all' };
+let activeFilters = { dest: 'all', month: 'all', resort: 'all' };
 
 async function loadListings() {
   try {
@@ -1345,13 +1490,16 @@ function updateStickers() {
       if (n) badge.textContent = n + (n === 1 ? ' week' : ' weeks');
       const ribbon = el.querySelector('.soldout-ribbon');
       if (ribbon) ribbon.hidden = !!n;
+      const wk = el.querySelector('.b-weeks');
+      if (wk) { wk.textContent = n ? 'See available weeks' : 'Request your dates'; wk.setAttribute('href', n ? '#listings' : '#request'); }
     }
   });
   document.getElementById('resort-count').textContent = Object.keys(counts).length;
 }
 
 function matches(l) {
-  const { dest, month } = activeFilters;
+  const { dest, month, resort } = activeFilters;
+  if (resort !== 'all' && resortKey(l) !== resort) return false;
   if (dest !== 'all' && DEST_OF[resortKey(l)] !== dest) return false;
   if (month !== 'all' && getMonth(l) !== parseInt(month)) return false;
   return true;
@@ -1379,8 +1527,12 @@ function render() {
   document.getElementById('avail-count').textContent = allListings.length;
 
   const anyActive = Object.values(activeFilters).some(v => v !== 'all');
-  document.getElementById('result-count').textContent = anyActive
-    ? `${visible.length} listing${visible.length !== 1 ? 's' : ''} match your filters` : '';
+  const rc = document.getElementById('result-count');
+  if (activeFilters.resort !== 'all') {
+    rc.innerHTML = `${visible.length} week${visible.length !== 1 ? 's' : ''} at ${esc(RESORT_NAME[activeFilters.resort] || '')} · <button type="button" class="clear-resort">Show all resorts</button>`;
+  } else {
+    rc.textContent = anyActive ? `${visible.length} listing${visible.length !== 1 ? 's' : ''} match your filters` : '';
+  }
 
   const sel = document.getElementById('f-week');
   sel.innerHTML = '<option value="">Select a week you\'re interested in…</option>';
@@ -1399,6 +1551,24 @@ function render() {
   }
 
   grid.innerHTML = visible.map(cardHTML).join('');
+}
+
+// Villa & resort details (edit the room-details-data block above)
+const ROOM_DETAILS = (() => { try { return JSON.parse(document.getElementById('room-details-data').textContent); } catch (e) { return { villa: {}, resort: {} }; } })();
+function roomTypeKey(room) {
+  const r = String(room || '').toLowerCase();
+  if (r.includes('studio')) return 'studio';
+  const m = r.match(/(\d)/);
+  return m ? m[1] + 'br' : '';
+}
+function detailsHTML(key, room, view) {
+  const base = key + '|' + roomTypeKey(room);
+  const viewKey = String(view || '').toLowerCase().replace(/[^a-z]/g, '');
+  const villa = ROOM_DETAILS.villa[base + '|' + viewKey] || ROOM_DETAILS.villa[base] || [];
+  const resort = ROOM_DETAILS.resort[key] || [];
+  if (!villa.length && !resort.length) return '';
+  const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<details class="room-details"><summary>Villa &amp; resort details</summary>${villa.length ? `<div class="rd-label">In your villa</div>${list(villa)}` : ''}${resort.length ? `<div class="rd-label">At the resort</div>${list(resort)}` : ''}<p class="rd-note">${esc(ROOM_DETAILS.note || '')}</p></details>`;
 }
 
 function cardHTML(l) {
@@ -1422,6 +1592,8 @@ function cardHTML(l) {
     const rwLower = redweek.toLowerCase();
     const notPosted = rwLower.includes('not posted') || rwLower.includes('not yet');
     const redweekBtn = ''; // RedWeek links are sent on request, not shown on the site
+    const rUrl = RESORT_URL[resortKey(l)];
+    const resortBtn = rUrl ? `<a class="resort-btn" href="${esc(rUrl)}" target="_blank" rel="noopener" aria-label="${esc(RESORT_NAME[resortKey(l)] || 'Resort')} website (opens in a new tab)">Resort info ↗</a>` : '';
     const meta = [l['view'], roomDisplay, bath ? `${bath} bath` : '', occupancy ? `sleeps ${occupancy}` : ''].filter(Boolean).map(esc).join(' · ');
     return `
       <div class="card">
@@ -1432,8 +1604,9 @@ function cardHTML(l) {
             <div class="card-resort">${esc(l['resort'])}${loc ? ` (${esc(loc)})` : ''}</div>
             <div class="card-meta">${meta}</div>${promoBadge}
           </div>
+          ${detailsHTML(resortKey(l), roomDisplay, l['view'])}
           <div class="card-foot">${wasPrice}<span class="card-price">${price}</span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(weekVal)}">Inquire</button>${redweekBtn}</div>
+          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(weekVal)}">Inquire</button>${resortBtn}${redweekBtn}</div>
         </div>
       </div>`;
 }
@@ -1441,8 +1614,27 @@ function cardHTML(l) {
 document.getElementById('dest-filters').addEventListener('click', e => {
   const b = e.target.closest('[data-dest]'); if (!b) return;
   activeFilters.dest = b.dataset.dest;
+  activeFilters.resort = 'all';
   document.querySelectorAll('[data-dest]').forEach(x => x.classList.toggle('active', x === b));
   render();
+});
+function setResortFilter(key) {
+  activeFilters.resort = key;
+  activeFilters.dest = 'all';
+  document.querySelectorAll('[data-dest]').forEach(x => x.classList.toggle('active', x.dataset.dest === 'all'));
+  render();
+}
+// Sticker back: "See available weeks" shows just that resort's weeks
+document.querySelectorAll('.b-weeks').forEach(a => a.addEventListener('click', e => {
+  const flip = a.closest('.flip');
+  if (flip) setFlip(flip, false);
+  if (a.getAttribute('href') !== '#listings' || !allListings.length) return; // static fallback or sold out: plain jump
+  e.preventDefault();
+  setResortFilter(a.dataset.resortLink);
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+}));
+document.getElementById('result-count').addEventListener('click', e => {
+  if (e.target.closest('.clear-resort')) setResortFilter('all');
 });
 document.getElementById('month-filters').addEventListener('click', e => {
   const b = e.target.closest('[data-month]'); if (!b) return;
