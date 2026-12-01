@@ -534,7 +534,7 @@
   .flip.flipped .front { pointer-events: none; }
   .flip.flipped .back { pointer-events: auto; }
   .sticker-scale { width: 440px; height: 640px; transform: scale(0.557); transform-origin: top left; }
-  .soldout-ribbon { position: absolute; left: -30px; right: -30px; top: 42%; transform: rotate(-24deg); background: #D8435B; color: #FFFFFF; border: 3px solid #1A1A1A; box-shadow: 0 4px 0 #1A1A1A; text-align: center; padding: 8px 0 7px; font-weight: 900; font-size: 22px; letter-spacing: 0.08em; line-height: 1.1; text-transform: uppercase; pointer-events: none; z-index: 2; }
+  .soldout-ribbon { position: absolute; left: -30px; right: -30px; top: 42%; transform: rotate(-24deg); background: #CC3D55; color: #FFFFFF; border: 3px solid #1A1A1A; box-shadow: 0 4px 0 #1A1A1A; text-align: center; padding: 8px 0 7px; font-weight: 900; font-size: 22px; letter-spacing: 0.08em; line-height: 1.1; text-transform: uppercase; pointer-events: none; z-index: 2; }
   .soldout-ribbon small { display: block; font-size: 13px; letter-spacing: 0.14em; }
   .count-badge { position: absolute; top: -12px; right: -12px; background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 900; white-space: nowrap; }
   .b-place { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #136674; }
@@ -571,7 +571,7 @@
   .fbtn.active { background: #17798A; color: #FFFFFF; }
   .fbtn-soldout, .fbtn-soldout:hover { background: #EFEAE0; color: #8A8478; border-color: #B9B2A5; cursor: not-allowed; }
   .fbtn-soldout s { text-decoration-thickness: 2px; }
-  .fbtn-soldout .so-tag { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #D8435B; margin-left: 4px; }
+  .fbtn-soldout .so-tag { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #B8344B; margin-left: 4px; }
   .deal-section { padding-bottom: 0; }
   .deal-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin: 0 0 22px; padding: 18px 26px; background: #1A1A1A; color: #FFFFFF; border: 3px solid #1A1A1A; border-radius: 14px; box-shadow: 6px 6px 0 #D8435B; }
   .deal-banner strong { font-size: clamp(30px, 7vw, 48px); font-weight: 900; letter-spacing: 0.02em; line-height: 1; text-transform: uppercase; }
@@ -595,7 +595,7 @@
   .cur { font-size: 0.5em; font-weight: 800; margin-left: 2px; letter-spacing: 0; }
   .was-price .cur { font-size: inherit; font-weight: inherit; }
   .was-price { font-size: 16px; font-weight: 700; color: #6B6B6B; text-decoration: line-through; }
-  .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #D8435B; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
+  .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
   .avail-badge { margin-left: auto; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; align-self: center; }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .inquire-btn, .redweek-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
@@ -644,6 +644,10 @@
   .send-btn:disabled { opacity: 0.7; cursor: wait; }
   .form-note { margin: 12px 0 0; font-weight: 800; min-height: 1.6em; }
   .form-note.ok { color: #FFFFFF; }
+  .form-grid { position: relative; }
+  .form-grid .hp { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .form-privacy { margin: 6px 0 0; font-size: 14px; font-weight: 600; }
+  .form-privacy a { color: #FFFFFF; font-weight: 800; }
   .form-note.err { color: #FFFFFF; background: #9B2C2C; border: 2px solid #1A1A1A; border-radius: 8px; padding: 6px 12px; display: inline-block; }
   .divider { border: 0; border-top: 2px dashed rgba(255,255,255,0.7); margin: 40px 0 32px; }
   .request-note { background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.6); border-radius: 10px; padding: 12px 16px; font-weight: 600; margin: 0 0 18px; }
@@ -990,9 +994,11 @@
       <label>Email<input type="email" id="f-email" name="email" autocomplete="email" /></label>
       <label class="full">Week<select id="f-week" name="week"><option value="">Select a week you're interested in…</option><option value="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Feb 9 – Feb 16, 2027</option><option value="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Mar 13 – Mar 20, 2027">[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Mar 13 – Mar 20, 2027</option><option value="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 13 – Mar 20, 2027</option><option value="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 20 – Mar 27, 2027</option><option value="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 18 – Dec 25, 2027</option><option value="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D11] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D12] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D13] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option></select></label>
       <label class="full">Message<textarea id="f-msg" name="message" rows="3" placeholder="Any questions or special requests?"></textarea></label>
+      <input type="text" id="f-hp" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     </div>
     <button type="button" class="send-btn" id="send-inquiry" onclick="sendInquiry()">Send inquiry</button>
     <p class="form-note" id="form-note" role="status"></p>
+    <p class="form-privacy">We only use your details to reply about your booking. See our <a href="/privacy.html">privacy policy</a>.</p>
 
     <hr class="divider" />
 
@@ -1013,6 +1019,7 @@
       </select></label>
       <label class="full">Preferred week or dates<input type="text" id="r-week" name="week" placeholder="e.g. first week of March 2027" /></label>
       <label class="full">Message<textarea id="r-msg" name="message" rows="3" placeholder="Any flexibility on dates, villa size, or other details?"></textarea></label>
+      <input type="text" id="r-hp" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     </div>
     <button type="button" class="send-btn" id="send-request" onclick="sendRequest()">Send request</button>
     <p class="form-note" id="request-note-msg" role="status"></p>
@@ -1021,7 +1028,7 @@
 
 <footer>
   <div class="foot-inner">
-    <span>&copy; <span id="yr">2026</span> Our Extra Weeks · <a href="mailto:ourextraweeks@gmail.com">ourextraweeks@gmail.com</a></span>
+    <span>&copy; <span id="yr">2026</span> Our Extra Weeks · <a href="mailto:ourextraweeks@gmail.com">ourextraweeks@gmail.com</a> · <a href="/privacy.html">Privacy policy</a></span>
     <span><a href="https://www.facebook.com/ourextraweeks" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/ourextraweeks/" target="_blank" rel="noopener">Instagram</a> · Also on <a href="#listings">RedWeek</a> and <a href="https://www.tug2.com/resorts/resort/Westin-Ka-anapali-Ocean-Resort-Villas-North/classified-listing/306010" target="_blank" rel="noopener">TUG</a></span>
   </div>
 </footer>
@@ -1420,6 +1427,25 @@ function prefill(label) {
   setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 500);
 }
 
+// ---- Form checks ----
+// Rejects addresses like "bob@" or "bob@gmail" before they reach Formspree.
+function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+// Honeypot: real visitors never see or fill the hidden "_gotcha" field; spam bots do.
+function isBot(hpId) { const hp = document.getElementById(hpId); return !!(hp && hp.value.trim() !== ''); }
+function formError(note, msg, focusId) {
+  note.className = 'form-note err'; note.textContent = msg;
+  if (focusId) document.getElementById(focusId).focus();
+}
+function checkForm(prefix, note, okText) {
+  const name = document.getElementById(prefix + '-name').value.trim();
+  const email = document.getElementById(prefix + '-email').value.trim();
+  if (!name) { formError(note, 'Please enter your name.', prefix + '-name'); return false; }
+  if (!email) { formError(note, 'Please enter your email address.', prefix + '-email'); return false; }
+  if (!isValidEmail(email)) { formError(note, 'That email address doesn\'t look right. Please check it (e.g. name@example.com).', prefix + '-email'); return false; }
+  if (isBot(prefix + '-hp')) { note.className = 'form-note ok'; note.textContent = okText; return false; } // pretend success, send nothing
+  return true;
+}
+
 function submitForm(btn, note, payload, leadData, idleText, okText, clearIds) {
   btn.disabled = true;
   btn.textContent = 'Sending…';
@@ -1458,11 +1484,11 @@ function sendInquiry() {
   const week = document.getElementById('f-week').value;
   const msg = document.getElementById('f-msg').value.trim();
   const note = document.getElementById('form-note');
-  if (!name || !email) { note.className = 'form-note err'; note.textContent = 'Please enter your name and email.'; return; }
+  if (!checkForm('f', note, '✓ Your inquiry has been sent! We\'ll be in touch soon.')) return;
   const leadId = oaEventId('inquiry');
   const leadCents = oaCentsForWeek(week);
   submitForm(document.getElementById('send-inquiry'), note,
-    { name, email, week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none' },
+    { name, email, week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value },
     leadCents ? { type: 'customer_action', amount: leadCents, currency: 'USD' } : { type: 'customer_action' },
     'Send inquiry', '✓ Your inquiry has been sent! We\'ll be in touch soon.', ['f-name', 'f-email', 'f-week', 'f-msg']);
 }
@@ -1474,10 +1500,10 @@ function sendRequest() {
   const week = document.getElementById('r-week').value.trim();
   const msg = document.getElementById('r-msg').value.trim();
   const note = document.getElementById('request-note-msg');
-  if (!name || !email) { note.className = 'form-note err'; note.textContent = 'Please enter your name and email.'; return; }
+  if (!checkForm('r', note, '✓ Your request has been sent! We\'ll check availability and get back to you.')) return;
   const leadId = oaEventId('request');
   submitForm(document.getElementById('send-request'), note,
-    { type: 'Resort & week request', name, email, resort: resort || 'Not specified', week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none' },
+    { type: 'Resort & week request', name, email, resort: resort || 'Not specified', week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('r-hp').value },
     { type: 'customer_action' },
     'Send request', '✓ Your request has been sent! We\'ll check availability and get back to you.', ['r-name', 'r-email', 'r-resort', 'r-week', 'r-msg']);
 }
