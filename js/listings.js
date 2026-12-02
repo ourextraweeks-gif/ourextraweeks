@@ -174,3 +174,49 @@ function listingFacts(l) {
     available: isAvailable(l)
   };
 }
+
+// ---- Dates and seasons ----
+// Start date of a week as a Date (or null)
+function startDate(l) {
+  const s = l['start date'] || l['startdate'] || l['start_date'] || l['dates'] || '';
+  const m = String(s).trim().match(/([a-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/i);
+  if (!m || !MONTH_SHORT[m[1].toLowerCase()]) return null;
+  return new Date(parseInt(m[3], 10), MONTH_SHORT[m[1].toLowerCase()] - 1, parseInt(m[2], 10));
+}
+// Sort helper: earliest week first; weeks without a date go last
+function byStartDate(a, b) {
+  const da = startDate(a), db = startDate(b);
+  return (da ? da.getTime() : Infinity) - (db ? db.getTime() : Infinity);
+}
+// Season a week belongs to, by its start date:
+// Christmas & New Year = Dec 15 – Jan 7; Spring = Jan 8 – May; Summer = Jun – Sep; Fall = Oct – Dec 14
+function seasonOf(l) {
+  const d = startDate(l);
+  if (!d) return { key: 'other', label: 'Other dates' };
+  const m = d.getMonth() + 1, day = d.getDate(), y = d.getFullYear();
+  if ((m === 12 && day >= 15) || (m === 1 && day <= 7)) {
+    const y1 = m === 12 ? y : y - 1;
+    return { key: 'xmas-' + y1, label: `Christmas & New Year ${y1}–${String(y1 + 1).slice(-2)}` };
+  }
+  if (m <= 5) return { key: 'spring-' + y, label: 'Spring ' + y };
+  if (m <= 9) return { key: 'summer-' + y, label: 'Summer ' + y };
+  return { key: 'fall-' + y, label: 'Fall ' + y };
+}
+// Splits date-sorted listings into season groups, in date order
+function groupBySeason(list) {
+  const groups = [];
+  list.forEach(l => {
+    const s = seasonOf(l);
+    let g = groups.find(x => x.key === s.key);
+    if (!g) { g = { key: s.key, label: s.label, items: [] }; groups.push(g); }
+    g.items.push(l);
+  });
+  return groups;
+}
+function seasonHeadHTML(g) {
+  const months = [...new Set(g.items.map(l => { const d = startDate(l); return d ? MONTH_NAME_SHORT[d.getMonth()] : ''; }).filter(Boolean))];
+  const span = months.length > 1 ? `${months[0]} – ${months[months.length - 1]}` : (months[0] || '');
+  const n = g.items.length;
+  return `<div class="season-head" id="season-${esc(g.key)}"><h3>${esc(g.label)}</h3><span>${n} week${n !== 1 ? 's' : ''}${span ? ' · ' + esc(span) : ''}</span></div>`;
+}
+const MONTH_NAME_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
