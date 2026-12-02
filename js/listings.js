@@ -91,15 +91,6 @@ function getResortInfo(l) {
   return nameMatch || {};
 }
 
-function getRedweek(l) {
-  const val = l['redweek'] || l['redweek url'] || l['redweek_url'] || '';
-  if (!val) return '';
-  const lower = val.toLowerCase();
-  if (lower.startsWith('http')) return val;
-  if (lower.includes('not posted') || lower.includes('not yet')) return val;
-  return `https://www.redweek.com/posting/${val.trim()}`;
-}
-
 // Which resort sticker a listing belongs to
 function resortKey(l) {
   const r = (l['resort'] || '').toLowerCase();
