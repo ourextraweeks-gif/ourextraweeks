@@ -94,51 +94,11 @@ const ROOM_DETAILS = {
    "Kids' club for ages 4–12, open 10 am to 5 pm (activities about US$5 per child, up to US$27 with a meal)",
    "Optional all-inclusive add-on, bought from the resort and not included in your rental price, per person per night: adults about US$155 with alcohol or US$132 without; teens (13–17) US$132 and children (12 and under) about US$78, both non-alcoholic. Minimum 3 consecutive nights, 10% off for 5 nights or more. If you add the plan, everyone in the suite must have it for the same nights",
    "Room service 7 am to 11 pm and a 24-hour concierge",
-   "Free parking; airport transfers not included (about US$112–400 round trip through the resort)",
+   "Free parking. Airport transfers aren't included: book them through the resort (from about US$112 round trip) or a transfer company of your choice",
    "Check-in 4 pm, check-out 11 am; minimum check-in age 18",
    "Hotel Mousai next door is a separate adults-only hotel and isn't included"
   ]
  }
-};
-
-// Links shown under "Room info & floor plan" on each week page. Same keys as ROOM_DETAILS.villa.
-//   room:      the resort's own page for this room type
-//   floorPlan: a page or image with the floor plan ('' = we send it on request)
-//   floorPlanLabel / roomLabel: optional link text
-// To use your own floor plan image: put it in /img/floorplans/ and set floorPlan: '/img/floorplans/<file>.jpg'.
-const ROOM_LINKS = {
-  'kaan|2br': {
-    room: 'https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/rooms/',
-    floorPlan: 'https://www.atimeshare.com/westin-kaanapali-ocean-resort-villas-villa-types/',
-    floorPlanLabel: 'Sample floor plan (2 Bedroom Lock Off, Westin Kāʻanapali)'
-  },
-  'north|2br': {
-    room: 'https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/rooms/',
-    floorPlan: 'https://www.atimeshare.com/westin-kaanapali-ocean-resort-villas-villa-types/',
-    floorPlanLabel: 'Sample floor plan (2 Bedroom Lock Off, Villas North)'
-  },
-  'north|studio': {
-    room: 'https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/rooms/',
-    floorPlan: 'https://www.atimeshare.com/westin-kaanapali-ocean-resort-villas-villa-types/',
-    floorPlanLabel: 'Sample floor plan (Studio Premium Villa, Villas North)'
-  },
-  'pv|1br': {
-    room: 'https://www.garzablancaresort.com/puerto-vallarta/suites/one-bedroom-suite',
-    roomLabel: 'One Bedroom Suite on the resort\'s site',
-    floorPlan: 'https://www.garzablancaresort.com/puerto-vallarta/suites/one-bedroom-suite',
-    floorPlanLabel: 'Floor plan (on the resort\'s suite page)'
-  },
-  'pv|2br': {
-    room: 'https://www.garzablancaresort.com/puerto-vallarta/suites',
-    roomLabel: 'Garza Blanca suites on the resort\'s site',
-    floorPlan: ''
-  },
-  'pv|2br|panoramic': {
-    room: 'https://www.garzablancaresort.com/puerto-vallarta/suites/two-bedroom-panoramic-suite',
-    roomLabel: 'Two Bedroom Panoramic Suite on the resort\'s site',
-    floorPlan: 'https://www.garzablancaresort.com/puerto-vallarta/suites/two-bedroom-panoramic-suite',
-    floorPlanLabel: 'Floor plan (on the resort\'s suite page)'
-  }
 };
 
 // Photos for the week pages. Add entries when photos are ready; the gallery appears automatically.

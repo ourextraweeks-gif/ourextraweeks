@@ -157,7 +157,6 @@ function render(l) {
   const f = listingFacts(l);
   const villa = lookup(ROOM_DETAILS.villa, f) || [];
   const resort = ROOM_DETAILS.resort[f.key] || [];
-  const links = lookup(ROOM_LINKS, f) || {};
   const photos = lookup(PHOTOS, f) || PHOTOS[f.key] || [];
   const site = RESORT_URL[f.key];
   const book = bookUrl(f.ref);
@@ -172,10 +171,6 @@ function render(l) {
   if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
   canon.href = 'https://ourextraweeks.com' + weekUrl(f.ref);
 
-  const roomLinks = [];
-  if (links.room) roomLinks.push(ext(links.room, links.roomLabel || 'Room details on the resort\'s site'));
-  if (links.floorPlan) roomLinks.push(ext(links.floorPlan, links.floorPlanLabel || 'Floor plan'));
-  else roomLinks.push(`<span>Floor plan: <a href="mailto:ourextraweeks@gmail.com?subject=${encodeURIComponent('Floor plan for ' + f.ref)}">ask us and we'll send it</a></span>`);
 
   const buy = f.available
     ? `${f.wasHTML ? `<span class="was-price">${f.wasHTML}</span>` : ''}<div class="wk-price">${f.priceHTML}</div><span class="per">for the full 7-night week</span><br><span class="avail-badge">Available</span>`
@@ -204,7 +199,6 @@ function render(l) {
       <section class="wk-panel">
         <h2>In your villa</h2>
         ${villa.length ? list(villa) : `<p>${esc(f.metaParts.join(' · '))}</p>`}
-        <div class="wk-links"><div class="wk-links-title">Room info &amp; floor plan</div>${roomLinks.join('')}</div>
       </section>
       <section class="wk-panel">
         <h2>At the resort</h2>
