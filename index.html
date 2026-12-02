@@ -645,28 +645,16 @@
   .was-price { font-size: 16px; font-weight: 700; color: #6B6B6B; text-decoration: line-through; }
   .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
   .avail-badge { margin-left: auto; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; align-self: center; }
-  .more-info { border-top: 1.5px solid #1A1A1A; padding-top: 4px; }
-  .more-info[hidden] { display: none; }
-  .rd-label { margin: 10px 0 4px; font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #136674; }
-  .more-info ul { margin: 0; padding-left: 18px; font-size: 14px; font-weight: 600; color: #3A3A3A; }
-  .more-info li { margin: 2px 0; }
-  .rd-note { margin: 10px 0 0; font-size: 12.5px; font-style: italic; color: #4A4A4A; }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .inquire-btn, .redweek-btn, .more-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
+  .inquire-btn, .more-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
   .inquire-btn { background: #17798A; color: #FFFFFF; }
   .card-actions .inquire-btn { flex: 1.3 1 140px; padding: 0 12px; text-align: center; white-space: nowrap; }
   .card-actions .more-btn { white-space: nowrap; }
   .inquire-btn:hover { background: #136674; color: #FFFFFF; }
-  .redweek-btn { background: #FFFFFF; color: #1A1A1A; }
-  .redweek-btn:hover { background: #F4F2EC; color: #1A1A1A; }
   .more-btn { background: #FFFFFF; color: #1A1A1A; gap: 6px; }
   .more-btn:hover { background: #F4F2EC; color: #1A1A1A; }
-  .more-btn::after { content: '▾'; font-size: 13px; transition: transform 0.2s; }
-  .more-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
-  .mi-site { display: inline-block; margin-top: 12px; font-weight: 900; font-size: 14px; color: #136674; }
-  .mi-site:hover { color: #0F525D; }
+  .more-btn::after { content: '→'; font-size: 15px; }
   .clear-resort { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: #136674; text-decoration: underline; cursor: pointer; }
-  .redweek-pending { flex: 1 1 120px; align-self: center; text-align: center; font-size: 13px; font-weight: 700; color: #4A4A4A; }
   .state-msg { grid-column: 1 / -1; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: 28px; text-align: center; font-weight: 700; margin: 0; }
   .after-grid { margin: 24px 0 0; font-weight: 600; }
 
@@ -705,7 +693,49 @@
   .form-grid textarea { resize: vertical; }
   .send-btn { margin-top: 16px; background: #EDB443; color: #1A1A1A; border: 2px solid #1A1A1A; box-shadow: 0 4px 0 #1A1A1A; padding: 14px 30px; border-radius: 999px; font-weight: 900; font-size: 16px; cursor: pointer; min-height: 50px; }
   .send-btn:disabled { opacity: 0.7; cursor: wait; }
-  .form-note { margin: 12px 0 0; font-weight: 800; min-height: 1.6em; }
+  .req { color: #F6D365; margin-left: 2px; }
+  .mode-pick { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .mode-pick legend { padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 900; }
+  .mode-opt { display: flex; align-items: flex-start; gap: 12px; background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 12px; padding: 16px 18px; cursor: pointer; box-shadow: 0 4px 0 #1A1A1A; }
+  .mode-opt input { width: 22px; height: 22px; margin: 3px 0 0; flex: none; accent-color: #17798A; }
+  .mode-opt span { display: flex; flex-direction: column; line-height: 1.35; }
+  .mode-opt strong { font-size: 18px; font-weight: 900; }
+  .mode-opt small { font-size: 14px; font-weight: 600; color: #4A4A4A; }
+  .mode-opt:has(input:checked) { background: #FFF6DD; box-shadow: 0 0 0 3px #EDB443, 0 4px 0 #1A1A1A; }
+  #inquiry-form[hidden] { display: none; }
+  #inquiry-form[data-mode="question"] .book-only, #inquiry-form[data-mode="book"] .question-only { display: none !important; }
+  .opt { font-weight: 600; }
+  .not-booked { background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-left: 10px solid #CC3D55; border-radius: 10px; padding: 14px 18px; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .not-booked strong { display: block; font-size: 17px; font-weight: 900; margin-bottom: 2px; }
+  .form-grid .send-btn { justify-self: start; }
+  .req-note { margin: -10px 0 18px; font-size: 14px; font-weight: 700; }
+  .form-step { margin: 14px 0 -4px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; border-top: 1.5px solid rgba(255,255,255,0.5); padding-top: 16px; }
+  .week-summary { background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 10px; padding: 14px 18px; box-shadow: 0 4px 0 #1A1A1A; }
+  .week-summary[hidden] { display: none; }
+  .ws-label { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #136674; }
+  .ws-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 21px; line-height: 1.25; }
+  .ws-ref { font-size: 13px; font-weight: 900; background: #EDB443; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 1px 10px; }
+  .ws-resort { font-weight: 800; font-size: 15px; }
+  .ws-meta { font-size: 14px; color: #4A4A4A; font-weight: 600; }
+  .ws-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-top: 6px; }
+  .ws-price { font-size: 20px; font-weight: 900; }
+  .ws-price .cur, .ws-price .per { font-size: 13px; font-weight: 700; }
+  .ws-foot a { font-weight: 900; font-size: 15px; color: #136674; }
+  .kid-ages[hidden], .guest-warn[hidden] { display: none; }
+  .kid-ages-help { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+  .kid-ages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .kid-ages-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800; }
+  .guest-warn { margin: 0; background: #9B2C2C; border: 2px solid #1A1A1A; border-radius: 8px; padding: 8px 12px; font-weight: 800; }
+  .pay { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+  .pay legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 800; }
+  .form-grid .pay-opt { flex-direction: row; align-items: flex-start; gap: 10px; background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+  .form-grid .pay-opt input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #17798A; }
+  .pay-opt span { display: flex; flex-direction: column; line-height: 1.3; }
+  .pay-opt strong { font-weight: 900; font-size: 15px; }
+  .pay-opt small { font-size: 13px; font-weight: 600; color: #4A4A4A; }
+  .pay-opt:has(input:checked) { background: #FFF6DD; box-shadow: 0 0 0 3px #EDB443; }
+  .pay-note { grid-column: 1 / -1; margin: 0; font-size: 14px; font-weight: 600; }
+\1 font-weight: 800; min-height: 1.6em; }
   .form-note.ok { color: #FFFFFF; }
   .form-grid { position: relative; }
   .form-grid .hp { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -923,8 +953,7 @@
         <div class="card-body">
           <div><div class="card-date">Feb 9 – Feb 16, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Island view · Premium Studio · 1 bath · sleeps 4</div></div>
           <div class="card-foot"><span class="card-price">$2,038<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-s1">More info</button></div>
-          <div class="more-info" id="mi-s-2027-s1" hidden><div class="rd-label">In your villa</div><ul><li>Premium studio: king bed and a sofa sitting area in one room, sleeps 4</li><li>Bathroom with a whirlpool tub and a separate shower</li><li>Kitchenette for light cooking</li><li>Washer and dryer in the studio</li><li>Lanai with a small table and chairs</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>Hawaii occupancy fee of about US$36 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$35 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-S1">More info</a></div>
         </div>
       </article>
       
@@ -933,8 +962,7 @@
         <div class="card-body">
           <div><div class="card-date">Jul 31 – Aug 7, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$5,495<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d1">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d1" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>Hawaii occupancy fee of about US$36 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$35 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D1">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -942,8 +970,7 @@
         <div class="card-body">
           <div><div class="card-date">Mar 13 – Mar 20, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$5,065<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d2">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d2" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>Hawaii occupancy fee of about US$45 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$40 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D2">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -951,8 +978,7 @@
         <div class="card-body">
           <div><div class="card-date">Mar 20 – Mar 27, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Island view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$4,300<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d4">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d4" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>Hawaii occupancy fee of about US$45 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$40 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D4">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -960,8 +986,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 18 – Dec 25, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d8">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d8" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>Hawaii occupancy fee of about US$45 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$40 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D8">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -969,8 +994,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d9">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d9" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On Kāʻanapali Beach, set in 26 acres of gardens</li><li>Two heated oceanfront pools with waterfalls and whirlpools</li><li>Kids&#x27; pool area and a kids&#x27; club (fee)</li><li>Spa Helani and a WestinWORKOUT fitness studio</li><li>Lighted tennis courts</li><li>Restaurants and markets on site</li><li>Hawaii occupancy fee of about US$45 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$40 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D9">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -978,8 +1002,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
           <div class="card-foot"><span class="card-price">$7,250<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d10">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d10" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft</li><li>2 king beds and 2 queen sofa beds, sleeps 8</li><li>2 bathrooms; the main bath has a separate whirlpool tub and shower</li><li>Full kitchen, plus a kitchenette in the studio side</li><li>Washer and dryer in the villa</li><li>Furnished lanai or balcony</li><li>Free Wi-Fi</li></ul><div class="rd-label">At the resort</div><ul><li>On North Kāʻanapali Beach, set in 26 acres of gardens</li><li>Pools with waterfalls and a waterslide, plus whirlpools</li><li>Kids&#x27; pool area</li><li>WestinWORKOUT fitness studio</li><li>Kai Ala Market and a restaurant on site</li><li>Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas</li><li>Hawaii occupancy fee of about US$36 per night (2-bedroom), paid to the resort; free self-parking for owners&#x27; guests, valet about US$35 per night</li></ul><a class="mi-site" href="https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/" target="_blank" rel="noopener" aria-label="The Westin Kāʻanapali Ocean Resort Villas North website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D10">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -987,8 +1010,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d11">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d11" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom oceanfront beach suite, about 2,083 sq ft, with a large wraparound terrace</li><li>King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6</li><li>3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet</li><li>Full gourmet kitchen with granite and marble counters, plus a dining room</li><li>Washer and dryer</li><li>Terrace with an oversized hammock, dining table and loungers</li><li>Air conditioning, ceiling fans and flat-screen TVs</li><li>Wi-Fi for all guests, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar; Christmas dinner bookings usually open about a month before</li><li>Kids&#x27; club for ages 4–12, open 10 am to 5 pm (activities about US$5 per child, up to US$27 with a meal)</li><li>Optional all-inclusive add-on, bought from the resort and not included in your rental price, per person per night: adults about US$155 with alcohol or US$132 without; teens (13–17) US$132 and children (12 and under) about US$78, both non-alcoholic. Minimum 3 consecutive nights, 10% off for 5 nights or more. If you add the plan, everyone in the suite must have it for the same nights</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>Free parking; airport transfers not included (about US$112–400 round trip through the resort)</li><li>Check-in 4 pm, check-out 11 am; minimum check-in age 18</li><li>Hotel Mousai next door is a separate adults-only hotel and isn&#x27;t included</li></ul><a class="mi-site" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D11">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -996,8 +1018,7 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d12">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d12" hidden><div class="rd-label">In your villa</div><ul><li>2-bedroom oceanfront beach suite, about 2,083 sq ft, with a large wraparound terrace</li><li>King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6</li><li>3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet</li><li>Full gourmet kitchen with granite and marble counters, plus a dining room</li><li>Washer and dryer</li><li>Terrace with an oversized hammock, dining table and loungers</li><li>Air conditioning, ceiling fans and flat-screen TVs</li><li>Wi-Fi for all guests, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar; Christmas dinner bookings usually open about a month before</li><li>Kids&#x27; club for ages 4–12, open 10 am to 5 pm (activities about US$5 per child, up to US$27 with a meal)</li><li>Optional all-inclusive add-on, bought from the resort and not included in your rental price, per person per night: adults about US$155 with alcohol or US$132 without; teens (13–17) US$132 and children (12 and under) about US$78, both non-alcoholic. Minimum 3 consecutive nights, 10% off for 5 nights or more. If you add the plan, everyone in the suite must have it for the same nights</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>Free parking; airport transfers not included (about US$112–400 round trip through the resort)</li><li>Check-in 4 pm, check-out 11 am; minimum check-in age 18</li><li>Hotel Mousai next door is a separate adults-only hotel and isn&#x27;t included</li></ul><a class="mi-site" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D12">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -1005,13 +1026,11 @@
         <div class="card-body">
           <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 1 Bedroom</div></div>
           <div class="card-foot"><span class="card-price">$5,600<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><button type="button" class="more-btn" aria-expanded="false" aria-controls="mi-s-2027-d13">More info</button></div>
-          <div class="more-info" id="mi-s-2027-d13" hidden><div class="rd-label">In your villa</div><ul><li>1-bedroom oceanfront suite, 1,545 sq ft</li><li>King bed plus a sofa bed in the living room, sleeps 4</li><li>2 bathrooms: the main one has a whirlpool tub, a separate shower and a walk-in closet; a second bathroom is off the hall</li><li>Full gourmet kitchen with stainless steel appliances, plus a dining room</li><li>Washer and dryer</li><li>Private terrace with an oversized hammock and dining table</li><li>Air conditioning, ceiling fans and flat-screen TV</li><li>Wi-Fi for all guests, safe, daily housekeeping</li><li>The resort assigns the exact suite and building at check-in</li></ul><div class="rd-label">At the resort</div><ul><li>White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport</li><li>Infinity pools and heated outdoor whirlpools</li><li>Spa Imagine and an ocean-view gym</li><li>Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar; Christmas dinner bookings usually open about a month before</li><li>Kids&#x27; club for ages 4–12, open 10 am to 5 pm (activities about US$5 per child, up to US$27 with a meal)</li><li>Optional all-inclusive add-on, bought from the resort and not included in your rental price, per person per night: adults about US$155 with alcohol or US$132 without; teens (13–17) US$132 and children (12 and under) about US$78, both non-alcoholic. Minimum 3 consecutive nights, 10% off for 5 nights or more. If you add the plan, everyone in the suite must have it for the same nights</li><li>Room service 7 am to 11 pm and a 24-hour concierge</li><li>Free parking; airport transfers not included (about US$112–400 round trip through the resort)</li><li>Check-in 4 pm, check-out 11 am; minimum check-in age 18</li><li>Hotel Mousai next door is a separate adults-only hotel and isn&#x27;t included</li></ul><a class="mi-site" href="https://www.garzablancaresort.com/puerto-vallarta" target="_blank" rel="noopener" aria-label="Garza Blanca Puerto Vallarta website (opens in a new tab)">Visit the resort&#39;s website ↗</a><p class="rd-note">Details are from the resort&#x27;s information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.</p></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D13">More info</a></div>
         </div>
       </article>
 <!-- STATIC-LISTINGS:END -->
   </div>
-  <p class="after-grid">Prefer to book through RedWeek? Ask us and we'll send you the RedWeek link for your week.</p>
 </section>
 
 <section class="section" id="about">
@@ -1053,7 +1072,6 @@
   <div class="notes">
     <div class="note wood"><strong>Payment methods:</strong> Zelle, Interac e-Transfer (we'll provide the CAD equivalent), or PayPal Friends &amp; Family. All amounts in USD. Any transaction fees are the responsibility of the payor.</div>
     <div class="note wood"><strong>Cancellation policy:</strong> All bookings are final. No cancellations or refunds once the reservation has been transferred.</div>
-    <div class="note wood"><strong>Prefer RedWeek?</strong> Some of our weeks are also listed on RedWeek, if you'd rather pay by credit card or book through a third-party platform. Just ask and we'll send you the link.</div>
     <div class="note wood"><strong>Resellers welcome:</strong> Travel agents and resellers may book a week on behalf of a client. We'll hold the reservation and update the guest name once confirmed.</div>
   </div>
 </section>
@@ -1084,18 +1102,54 @@
 <div class="contact-wrap" id="contact">
   <section class="contact" aria-labelledby="contact-title">
     <div class="frame1"></div>
-    <h2 id="contact-title">Ask about a week</h2>
+    <h2 id="contact-title">Ask a question or book a week</h2>
     <p class="sub">We reply personally, usually within a day. Or email <a href="mailto:ourextraweeks@gmail.com">ourextraweeks@gmail.com</a>.</p>
-    <div class="form-grid">
-      <label>Name<input type="text" id="f-name" name="name" autocomplete="name" /></label>
-      <label>Email<input type="email" id="f-email" name="email" autocomplete="email" /></label>
-      <label class="full">Week<select id="f-week" name="week"><option value="">Select a week you're interested in…</option><option value="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Feb 9 – Feb 16, 2027</option><option value="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Jul 31 – Aug 7, 2027</option><option value="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 13 – Mar 20, 2027</option><option value="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 20 – Mar 27, 2027</option><option value="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 18 – Dec 25, 2027</option><option value="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D11] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D12] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D13] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option></select></label>
-      <label class="full">Message<textarea id="f-msg" name="message" rows="3" placeholder="Any questions or special requests?"></textarea></label>
+    <fieldset class="mode-pick" id="f-mode">
+      <legend>What would you like to do?</legend>
+      <label class="mode-opt"><input type="radio" name="enquiry_type" value="question" /><span><strong>I have a question</strong><small>Ask us anything about a week, a resort or how renting works.</small></span></label>
+      <label class="mode-opt"><input type="radio" name="enquiry_type" value="book" /><span><strong>I'm ready to book</strong><small>Send your details and we'll send you the rental agreement.</small></span></label>
+    </fieldset>
+    <div class="form-grid" id="inquiry-form" hidden>
+      <p class="req-note full" style="margin:0">Fields marked <span class="req">*</span> are required.</p>
+      <label class="full"><span class="lbl"><span class="book-only">Which week?<span class="req" aria-hidden="true">*</span></span><span class="question-only">Which week is your question about? (optional)</span></span><select id="f-week" name="week"><option value="">Select a week you're interested in…</option><option value="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Feb 9 – Feb 16, 2027</option><option value="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North · Jul 31 – Aug 7, 2027</option><option value="[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 13 – Mar 20, 2027">[2027-D2] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 13 – Mar 20, 2027</option><option value="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas · Mar 20 – Mar 27, 2027</option><option value="[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 18 – Dec 25, 2027">[2027-D8] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 18 – Dec 25, 2027</option><option value="[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas – Dec 25, 2027 – Jan 1, 2028">[2027-D9] The Westin Ka&#x27;anapali Ocean Resort Villas · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North – Dec 25, 2027 – Jan 1, 2028">[2027-D10] The Westin Ka&#x27;anapali Ocean Resort Villas North · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D11] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D12] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option><option value="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">[2027-D13] Garza Blanca Preserve Resort &amp; Spa · Dec 25, 2027 – Jan 1, 2028</option></select></label>
+      <div class="week-summary full book-only" id="f-week-summary" hidden></div>
+
+      <h3 class="form-step full">Your details</h3>
+      <label><span class="lbl">Full name<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-name" name="name" autocomplete="name" required /></label>
+      <label><span class="lbl">Email<span class="req" aria-hidden="true">*</span></span><input type="email" id="f-email" name="email" autocomplete="email" required /></label>
+      <label><span class="lbl">Telephone<span class="req book-only" aria-hidden="true">*</span><span class="question-only opt"> (optional)</span></span><input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="Include country code, e.g. +1 604 555 0123" /></label>
+      <label class="book-only"><span class="lbl">Country<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-country" name="country" autocomplete="country-name" list="country-list" required /></label>
+      <datalist id="country-list"><option value="Canada"><option value="United States"><option value="Mexico"><option value="United Kingdom"><option value="Australia"></datalist>
+      <label class="full book-only"><span class="lbl">Street address<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-street" name="street_address" autocomplete="street-address" placeholder="Street and unit number" required /></label>
+      <label class="book-only"><span class="lbl">City<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-city" name="city" autocomplete="address-level2" required /></label>
+      <label class="book-only"><span class="lbl">Province / State<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-region" name="region" autocomplete="address-level1" required /></label>
+      <label class="book-only"><span class="lbl">Postal / ZIP code<span class="req" aria-hidden="true">*</span></span><input type="text" id="f-postal" name="postal_code" autocomplete="postal-code" required /></label>
+
+      <h3 class="form-step full book-only">Who's coming</h3>
+      <label class="book-only"><span class="lbl">Adults (18+)<span class="req" aria-hidden="true">*</span></span><select id="f-adults" name="adults" required><option value="">How many?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+      <label class="book-only">Children (under 18)<select id="f-kids" name="children"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+      <div class="kid-ages full book-only" id="f-kid-ages" hidden>
+        <p class="kid-ages-help">Age of each child on the check-in date. The resort needs this for the guest list, and Garza Blanca prices its optional meal plan by age (12 and under, 13–17).</p>
+        <div class="kid-ages-grid" id="f-kid-ages-grid"></div>
+      </div>
+      <template id="kid-age-tpl"><label><span class="lbl">Child <span class="kid-n"></span></span><select class="kid-age"><option value="">Age…</option><option value="Under 1">Under 1</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option></select></label></template>
+      <p class="guest-warn full book-only" id="f-guest-warn" hidden></p>
+
+      <fieldset class="pay full book-only" id="f-pay">
+        <legend>How would you like to pay?<span class="req" aria-hidden="true">*</span></legend>
+        <label class="pay-opt"><input type="radio" name="payment" value="Zelle" /><span><strong>Zelle</strong><small>US bank transfer</small></span></label>
+        <label class="pay-opt"><input type="radio" name="payment" value="Interac e-Transfer" /><span><strong>Interac e-Transfer</strong><small>Canadian banks; we give you the CAD amount</small></span></label>
+        <label class="pay-opt"><input type="radio" name="payment" value="PayPal Friends &amp; Family" /><span><strong>PayPal Friends &amp; Family</strong><small>No PayPal fee for us to pass on</small></span></label>
+        <p class="pay-note">All prices are in US dollars. Any transaction fees are paid by the payer. Nothing is paid when you send this form.</p>
+      </fieldset>
+
+      <label class="full"><span class="lbl"><span class="book-only">Anything else?</span><span class="question-only">Your question<span class="req" aria-hidden="true">*</span></span></span><textarea id="f-msg" name="message" rows="4" placeholder="Questions, arrival plans or special requests"></textarea></label>
+      <div class="not-booked full book-only" role="note"><strong>This is a booking request, not a confirmed booking.</strong> Your week is only booked once you've signed our rental agreement (the 50% deposit is due when you sign). Until then the week stays open to other guests, so we'll send the agreement quickly.</div>
       <input type="text" id="f-hp" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="button" class="send-btn full" id="send-inquiry" onclick="sendInquiry()">Send booking request</button>
     </div>
-    <button type="button" class="send-btn" id="send-inquiry" onclick="sendInquiry()">Send inquiry</button>
     <p class="form-note" id="form-note" role="status"></p>
-    <p class="form-privacy">We only use your details to reply about your booking. See our <a href="/privacy.html">privacy policy</a>.</p>
+    <p class="form-privacy">We only use your details to reply to you and arrange your booking. See our <a href="/privacy.html">privacy policy</a>.</p>
 
     <hr class="divider" />
 
@@ -1130,103 +1184,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="room-details-data">
-{
- "note": "Details are from the resort's information at the time of booking and are a guide only. Resorts and cities can change amenities, fees, taxes and layouts at any time without prior notice, so check with the resort for the latest.",
- "villa": {
-  "kaan|2br": [
-   "2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, over 1,100 sq ft",
-   "2 king beds and 2 queen sofa beds, sleeps 8",
-   "2 bathrooms; the main bath has a separate whirlpool tub and shower",
-   "Full kitchen, plus a kitchenette in the studio side",
-   "Washer and dryer in the villa",
-   "Furnished lanai or balcony",
-   "Free Wi-Fi"
-  ],
-  "north|2br": [
-   "2-bedroom lock-off villa: a 1-bedroom villa plus a connecting studio, up to about 1,230 sq ft",
-   "2 king beds and 2 queen sofa beds, sleeps 8",
-   "2 bathrooms; the main bath has a separate whirlpool tub and shower",
-   "Full kitchen, plus a kitchenette in the studio side",
-   "Washer and dryer in the villa",
-   "Furnished lanai or balcony",
-   "Free Wi-Fi"
-  ],
-  "north|studio": [
-   "Premium studio: king bed and a sofa sitting area in one room, sleeps 4",
-   "Bathroom with a whirlpool tub and a separate shower",
-   "Kitchenette for light cooking",
-   "Washer and dryer in the studio",
-   "Lanai with a small table and chairs",
-   "Free Wi-Fi"
-  ],
-  "pv|1br": [
-   "1-bedroom oceanfront suite, 1,545 sq ft",
-   "King bed plus a sofa bed in the living room, sleeps 4",
-   "2 bathrooms: the main one has a whirlpool tub, a separate shower and a walk-in closet; a second bathroom is off the hall",
-   "Full gourmet kitchen with stainless steel appliances, plus a dining room",
-   "Washer and dryer",
-   "Private terrace with an oversized hammock and dining table",
-   "Air conditioning, ceiling fans and flat-screen TV",
-   "Wi-Fi for all guests, safe, daily housekeeping",
-   "The resort assigns the exact suite and building at check-in"
-  ],
-  "pv|2br": [
-   "2-bedroom oceanfront beach suite, about 2,083 sq ft, with a large wraparound terrace",
-   "King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6",
-   "3 bathrooms: one for each bedroom plus one off the hall; the main bath has a whirlpool tub, a separate shower and a walk-in closet",
-   "Full gourmet kitchen with granite and marble counters, plus a dining room",
-   "Washer and dryer",
-   "Terrace with an oversized hammock, dining table and loungers",
-   "Air conditioning, ceiling fans and flat-screen TVs",
-   "Wi-Fi for all guests, safe, daily housekeeping",
-   "The resort assigns the exact suite and building at check-in"
-  ],
-  "pv|2br|panoramic": [
-   "2-bedroom Panoramic suite, 3,229 sq ft, with views over Banderas Bay and the Sierra Madre (not oceanfront)",
-   "King bed in the main bedroom, 2 queen beds in the second, plus a sofa bed, sleeps 6",
-   "3 bathrooms: one for each bedroom plus one off the foyer; the main bath has a soaking tub, a separate shower and dual vanities",
-   "Private terrace off the main bedroom with its own hot tub",
-   "Wraparound terrace with an oversized hammock, dining table and loungers",
-   "Full kitchen with a granite island, pantry and laundry area",
-   "Flat-screen TV in each bedroom, Wi-Fi included",
-   "The resort assigns the exact suite and building at check-in"
-  ]
- },
- "resort": {
-  "kaan": [
-   "On Kāʻanapali Beach, set in 26 acres of gardens",
-   "Two heated oceanfront pools with waterfalls and whirlpools",
-   "Kids' pool area and a kids' club (fee)",
-   "Spa Helani and a WestinWORKOUT fitness studio",
-   "Lighted tennis courts",
-   "Restaurants and markets on site",
-   "Hawaii occupancy fee of about US$45 per night (2-bedroom), paid to the resort; free self-parking for owners' guests, valet about US$40 per night"
-  ],
-  "north": [
-   "On North Kāʻanapali Beach, set in 26 acres of gardens",
-   "Pools with waterfalls and a waterslide, plus whirlpools",
-   "Kids' pool area",
-   "WestinWORKOUT fitness studio",
-   "Kai Ala Market and a restaurant on site",
-   "Next door to its sister resort, the Westin Kāʻanapali Ocean Resort Villas",
-   "Hawaii occupancy fee of about US$36 per night (2-bedroom), paid to the resort; free self-parking for owners' guests, valet about US$35 per night"
-  ],
-  "pv": [
-   "White-sand beach on Banderas Bay, about 40 minutes south of Puerto Vallarta airport",
-   "Infinity pools and heated outdoor whirlpools",
-   "Spa Imagine and an ocean-view gym",
-   "Blanca Blue (Mexican fine dining), BocaDos Steak House and Aquazul pool and beach bar; Christmas dinner bookings usually open about a month before",
-   "Kids' club for ages 4–12, open 10 am to 5 pm (activities about US$5 per child, up to US$27 with a meal)",
-   "Optional all-inclusive add-on, bought from the resort and not included in your rental price, per person per night: adults about US$155 with alcohol or US$132 without; teens (13–17) US$132 and children (12 and under) about US$78, both non-alcoholic. Minimum 3 consecutive nights, 10% off for 5 nights or more. If you add the plan, everyone in the suite must have it for the same nights",
-   "Room service 7 am to 11 pm and a 24-hour concierge",
-   "Free parking; airport transfers not included (about US$112–400 round trip through the resort)",
-   "Check-in 4 pm, check-out 11 am; minimum check-in age 18",
-   "Hotel Mousai next door is a separate adults-only hotel and isn't included"
-  ]
- }
-}
-</script>
+<script src="/js/listings.js"></script>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -1291,14 +1249,6 @@ function onInquireClick(e) {
   if (btn.dataset.week) { e.preventDefault(); prefill(btn.dataset.week); }
 }
 document.getElementById('grid').addEventListener('click', onInquireClick);
-// "More info" toggle on listing cards (live and static)
-document.addEventListener('click', e => {
-  const b = e.target.closest('.more-btn'); if (!b) return;
-  const panel = document.getElementById(b.getAttribute('aria-controls')); if (!panel) return;
-  const open = b.getAttribute('aria-expanded') !== 'true';
-  b.setAttribute('aria-expanded', String(open));
-  panel.hidden = !open;
-});
 document.getElementById('deal-grid').addEventListener('click', onInquireClick);
 
 // 3. Rental inquiry (lead_created) is fired in sendInquiry() and sendRequest() below,
@@ -1333,149 +1283,17 @@ document.querySelectorAll('.flip').forEach(el => {
   el.querySelector('.flipback').addEventListener('click', () => setFlip(el, false));
 });
 
-// ---- Listings from the Google Sheet ----
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXQ7GNHxBOEM3TWX11WuudebrzNXPdfz8GNRP71rvScQQz9jg1s25J8ULjlH7pJdjVOsDsxm_e8Hje/pub?gid=1539875952&single=true&output=csv';
-const RESORT_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXQ7GNHxBOEM3TWX11WuudebrzNXPdfz8GNRP71rvScQQz9jg1s25J8ULjlH7pJdjVOsDsxm_e8Hje/pub?gid=836794829&single=true&output=csv';
-
-let resortInfo = {};
-
-const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONTH_SHORT = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
-const DEST_OF = { kaan: 'maui', north: 'maui', kier: 'az', pv: 'pv', cancun: 'cancun', cabos: 'cabos' };
-const DESTS = [['maui','Maui'],['az','Scottsdale'],['pv','Puerto Vallarta'],['cancun','Cancún'],['cabos','Los Cabos']];
-// Destinations shown crossed out in the filter when they have no weeks left. Remove the entry when weeks are added again.
-const SOLDOUT_DESTS = { az: 'Sold out for 2027' };
-const PLACE = { maui: 'Maui', az: 'Scottsdale', pv: 'Puerto Vallarta', cancun: 'Cancún', cabos: 'Los Cabos' };
-const FLOWER = { maui: '#D8435B', az: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
-// Official resort sites (linked from each listing as "Resort info")
-const RESORT_URL = {
-  kaan: 'https://www.marriott.com/en-us/hotels/oggws-the-westin-kaanapali-ocean-resort-villas/overview/',
-  north: 'https://www.marriott.com/en-us/hotels/oggwn-the-westin-kaanapali-ocean-resort-villas-north/overview/',
-  kier: 'https://www.marriott.com/en-us/hotels/phxwk-the-westin-kierland-villas-scottsdale/overview/',
-  pv: 'https://www.garzablancaresort.com/puerto-vallarta',
-  cancun: 'https://cancun.garzablancaresort.com/',
-  cabos: 'https://www.garzablancaresort.com/los-cabos'
-};
-const RESORT_NAME = { kaan: 'The Westin Kāʻanapali Ocean Resort Villas', north: 'The Westin Kāʻanapali Ocean Resort Villas North', kier: 'The Westin Kierland Villas', pv: 'Garza Blanca Puerto Vallarta', cancun: 'Garza Blanca Cancún', cabos: 'Garza Blanca Los Cabos' };
-const FLOWER_BY_RESORT = { kaan: '#D8435B', north: '#EE7B30', kier: '#EDB443', pv: '#8E5BB5', cancun: '#39B3C2', cabos: '#E05FA8' };
-
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function parseDate(str) {
-  if (!str) return null;
-  const m = str.trim().match(/([a-z]{3})\s+(\d+)\s+(\d{4})/i);
-  if (!m) return null;
-  return { month: MONTH_SHORT[m[1].toLowerCase()], year: parseInt(m[3]), display: `${m[1]} ${m[2]}` };
-}
-
-function formatDateRange(s, e) {
-  const sd = parseDate(s), ed = parseDate(e);
-  if (!sd) return s || '';
-  if (!ed) return s;
-  return `${sd.display} – ${ed.display}, ${ed.year}`;
-}
-
-function parseCSV(text) {
-  const lines = text.trim().split('\n');
-  if (lines.length < 2) return [];
-  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
-  return lines.slice(1).map(line => {
-    const vals = []; let cur = '', inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') { inQ = !inQ; }
-      else if (ch === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
-      else { cur += ch; }
-    }
-    vals.push(cur.trim());
-    const obj = {};
-    headers.forEach((h, i) => { obj[h] = (vals[i] || '').replace(/^"|"$/g, '').trim(); });
-    return obj;
-  }).filter(r => r['resort'] && r['resort'].length > 0);
-}
-
-function getLocation(l) { return l['city'] || l['location'] || ''; }
-
-function getDateDisplay(l) {
-  const s = l['start date'] || l['startdate'] || l['start_date'] || '';
-  const e = l['end date'] || l['enddate'] || l['end_date'] || '';
-  if (s && e) return formatDateRange(s, e);
-  return l['dates'] || s || '';
-}
-
-function getMonth(l) {
-  const s = l['start date'] || l['startdate'] || l['start_date'] || l['dates'] || '';
-  const d = parseDate(s);
-  return d ? d.month : null;
-}
-
-function getPromo(l) {
-  const price = parseFloat((l['promo price'] || '').replace(/[^0-9.]/g, ''));
-  const m = (l['promo ends'] || '').trim().match(/([a-z]{3})\s+(\d+)\s+(\d{4})/i);
-  if (!price || !m) return null;
-  const end = new Date(parseInt(m[3]), MONTH_SHORT[m[1].toLowerCase()] - 1, parseInt(m[2]), 23, 59, 59);
-  if (new Date() > end) return null;
-  return { price, label: l['promo label'] || 'Special', ends: `${m[1]} ${m[2]}` };
-}
-
-function getResortInfo(l) {
-  const resortKey = (l['resort'] || '').toLowerCase().trim();
-  const typeKey = (l['type'] || '').toLowerCase().trim();
-  const exactMatch = Object.values(resortInfo).find(r =>
-    (r['resort'] || '').toLowerCase().trim() === resortKey &&
-    (r['type'] || '').toLowerCase().trim() === typeKey
-  );
-  if (exactMatch) return exactMatch;
-  const nameMatch = Object.values(resortInfo).find(r => (r['resort'] || '').toLowerCase().trim() === resortKey);
-  return nameMatch || {};
-}
-
-function getRedweek(l) {
-  const val = l['redweek'] || l['redweek url'] || l['redweek_url'] || '';
-  if (!val) return '';
-  const lower = val.toLowerCase();
-  if (lower.startsWith('http')) return val;
-  if (lower.includes('not posted') || lower.includes('not yet')) return val;
-  return `https://www.redweek.com/posting/${val.trim()}`;
-}
-
-// Which resort sticker a listing belongs to
-function resortKey(l) {
-  const r = (l['resort'] || '').toLowerCase();
-  const loc = getLocation(l).toLowerCase();
-  const ka = /k[aā][’'ʻ‘]?anapali/.test(r);
-  if (ka && r.includes('north')) return 'north';
-  if (ka) return 'kaan';
-  if (r.includes('kierland')) return 'kier';
-  if (loc.includes('cabo') || r.includes('cabo')) return 'cabos';
-  if (loc.includes('cancun') || loc.includes('cancún') || r.includes('cancun') || r.includes('cancún')) return 'cancun';
-  if (r.includes('garza') || loc.includes('vallarta')) return 'pv';
-  return '';
-}
-
-const SOLD_OUT_YEARS = ['2026'];
+// ---- Listings from the Google Sheet (helpers live in /js/listings.js) ----
 
 let allListings = [];
 let activeFilters = { dest: 'all', month: 'all', resort: 'all' };
 
 async function loadListings() {
   try {
-    const [res1, res2] = await Promise.all([fetch(CSV_URL), fetch(RESORT_CSV_URL)]);
-    if (!res1.ok) throw new Error(`HTTP ${res1.status}`);
-    const [text1, text2] = await Promise.all([res1.text(), res2.text()]);
-    const resorts = parseCSV(text2);
-    resorts.forEach(r => { resortInfo[Object.keys(resortInfo).length] = r; });
-    const parsed = parseCSV(text1);
-    if (parsed.length === 0) throw new Error('No rows parsed');
-    allListings = parsed.filter(r => {
-      const s = (r['status'] || '').toLowerCase().trim();
-      return s === 'available' && !SOLD_OUT_YEARS.includes(String(r['year']).trim());
-    });
+    allListings = (await fetchSheets()).filter(isAvailable);
   } catch (e) {
     // Keep the static copy of the listings that is already on the page.
-    if (document.querySelector('#grid article.card')) return;
+    if (document.querySelector('#grid article.card')) { applyWeekParam(); return; }
     document.getElementById('grid').innerHTML =
       '<p class="state-msg">Unable to load listings. Please refresh or email us at <a href="mailto:ourextraweeks@gmail.com">ourextraweeks@gmail.com</a>.</p>';
     document.getElementById('avail-count').textContent = '—';
@@ -1485,6 +1303,7 @@ async function loadListings() {
   buildMonthFilters();
   updateStickers();
   render();
+  applyWeekParam();
 }
 
 function chip(label, attr, val, active) {
@@ -1536,11 +1355,6 @@ function matches(l) {
   return true;
 }
 
-function flowerSvg(color) {
-  const petals = [0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(${a})"/>`).join('');
-  return `<svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="${color}" stroke="#1A1A1A" stroke-width="2.5">${petals}</g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>`;
-}
-
 function render() {
   const grid = document.getElementById('grid');
   const deals = allListings.filter(l => getPromo(l));
@@ -1566,6 +1380,7 @@ function render() {
   }
 
   const sel = document.getElementById('f-week');
+  const keep = sel.value;
   sel.innerHTML = '<option value="">Select a week you\'re interested in…</option>';
   allListings.forEach(l => {
     const opt = document.createElement('option');
@@ -1575,6 +1390,7 @@ function render() {
     opt.textContent = `${ref}${l['resort']} · ${d} (${l['year']})`;
     sel.appendChild(opt);
   });
+  if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
 
   if (visible.length === 0) {
     grid.innerHTML = '<p class="state-msg">No weeks listed here right now. <a href="#request">Request your dates</a> and we\'ll check.</p>';
@@ -1584,67 +1400,23 @@ function render() {
   grid.innerHTML = visible.map(cardHTML).join('');
 }
 
-// Villa & resort details (edit the room-details-data block above)
-const ROOM_DETAILS = (() => { try { return JSON.parse(document.getElementById('room-details-data').textContent); } catch (e) { return { villa: {}, resort: {} }; } })();
-function roomTypeKey(room) {
-  const r = String(room || '').toLowerCase();
-  if (r.includes('studio')) return 'studio';
-  const m = r.match(/(\d)/);
-  return m ? m[1] + 'br' : '';
-}
-let moreInfoSeq = 0;
-// "More info" panel: villa + resort details, then a link to the resort's own site
-function moreInfo(key, room, view) {
-  const base = key + '|' + roomTypeKey(room);
-  const viewKey = String(view || '').toLowerCase().replace(/[^a-z]/g, '');
-  const villa = ROOM_DETAILS.villa[base + '|' + viewKey] || ROOM_DETAILS.villa[base] || [];
-  const resort = ROOM_DETAILS.resort[key] || [];
-  const url = RESORT_URL[key];
-  if (!villa.length && !resort.length && !url) return { btn: '', panel: '' };
-  const id = 'mi-' + (++moreInfoSeq);
-  const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const site = url ? `<a class="mi-site" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(RESORT_NAME[key] || 'Resort')} website (opens in a new tab)">Visit the resort&#39;s website ↗</a>` : '';
-  return {
-    btn: `<button type="button" class="more-btn" aria-expanded="false" aria-controls="${id}">More info</button>`,
-    panel: `<div class="more-info" id="${id}" hidden>${villa.length ? `<div class="rd-label">In your villa</div>${list(villa)}` : ''}${resort.length ? `<div class="rd-label">At the resort</div>${list(resort)}` : ''}${site}<p class="rd-note">${esc(ROOM_DETAILS.note || '')}</p></div>`
-  };
-}
-
+// Listing card. "More info" opens the week's own page (/week.html?ref=…).
 function cardHTML(l) {
-    const dest = DEST_OF[resortKey(l)] || 'maui';
-    const loc = getLocation(l);
-    const dateStr = getDateDisplay(l);
-    const resort = getResortInfo(l);
-    const room = resort['room'] || l['type'] || '2BR';
-    const bath = resort['bath'] || '2';
-    const occupancy = resort['sleeps'] || l['sleeps'] || '';
-    const roomDisplay = room ? room.replace(/^(\d+)(BR|BA)?/i, '$1 Bedroom') : room;
-    const redweek = getRedweek(l);
-    const promo = getPromo(l);
-    const usd = n => `$${Number(n).toLocaleString()}<span class="cur"> USD</span>`;
-    const regular = l['asking'] && l['asking'] !== '' ? usd(l['asking']) : 'Price on request';
-    const price = promo ? usd(promo.price) : regular;
-    const wasPrice = promo && l['asking'] ? `<span class="was-price">${regular}</span>` : '';
-    const promoBadge = promo ? `<div class="promo-badge">${esc(promo.label)} · ends ${esc(promo.ends)}</div>` : '';
-    const ref = l['ref'] || '';
-    const weekVal = `${ref ? '[' + ref + '] ' : ''}${l['resort']} – ${dateStr}`;
-    const rwLower = redweek.toLowerCase();
-    const notPosted = rwLower.includes('not posted') || rwLower.includes('not yet');
-    const redweekBtn = ''; // RedWeek links are sent on request, not shown on the site
-    const more = moreInfo(resortKey(l), roomDisplay, l['view']);
-    const meta = [l['view'], roomDisplay, bath ? `${bath} bath` : '', occupancy ? `sleeps ${occupancy}` : ''].filter(Boolean).map(esc).join(' · ');
+    const f = listingFacts(l);
+    const promoBadge = f.promo ? `<div class="promo-badge">${esc(f.promo.label)} · ends ${esc(f.promo.ends)}</div>` : '';
+    const wasPrice = f.wasHTML ? `<span class="was-price">${f.wasHTML}</span>` : '';
+    const more = f.ref ? `<a class="more-btn" href="${esc(weekUrl(f.ref))}">More info</a>` : '';
     return `
       <div class="card">
-        <div class="card-band"><span class="card-place">${flowerSvg(FLOWER_BY_RESORT[resortKey(l)] || FLOWER[dest])}${esc(PLACE[dest])}</span>${ref ? `<span class="card-ref">Ref: ${esc(ref)}</span>` : ''}</div>
+        <div class="card-band"><span class="card-place">${flowerSvg(f.color)}${esc(f.place)}</span>${f.ref ? `<span class="card-ref">Ref: ${esc(f.ref)}</span>` : ''}</div>
         <div class="card-body">
           <div>
-            <div class="card-date">${esc(dateStr)}</div>
-            <div class="card-resort">${esc(l['resort'])}${loc ? ` (${esc(loc)})` : ''}</div>
-            <div class="card-meta">${meta}</div>${promoBadge}
+            <div class="card-date">${esc(f.dateStr)}</div>
+            <div class="card-resort">${esc(f.resort)}${f.loc ? ` (${esc(f.loc)})` : ''}</div>
+            <div class="card-meta">${f.metaParts.map(esc).join(' · ')}</div>${promoBadge}
           </div>
-          <div class="card-foot">${wasPrice}<span class="card-price">${price}</span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(weekVal)}">Inquire to book</button>${more.btn}${redweekBtn}</div>
-          ${more.panel}
+          <div class="card-foot">${wasPrice}<span class="card-price">${f.priceHTML}</span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
+          <div class="card-actions"><button type="button" class="inquire-btn" data-week="${esc(f.weekVal)}">Inquire to book</button>${more}</div>
         </div>
       </div>`;
 }
@@ -1687,6 +1459,7 @@ function prefill(label) {
     const opt = document.createElement('option'); opt.value = label; opt.textContent = label; sel.appendChild(opt);
   }
   sel.value = label;
+  setInquiryMode('book');
   document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 500);
 }
@@ -1727,6 +1500,7 @@ function submitForm(btn, note, payload, leadData, idleText, okText, clearIds) {
       note.className = 'form-note ok';
       note.textContent = okText;
       clearIds.forEach(id => document.getElementById(id).value = '');
+      if (btn.id === 'send-inquiry') resetInquiryExtras();
     } else {
       note.className = 'form-note err';
       note.textContent = data.error || 'Something went wrong. Please email us directly at ourextraweeks@gmail.com.';
@@ -1742,19 +1516,168 @@ function submitForm(btn, note, payload, leadData, idleText, okText, clearIds) {
   });
 }
 
+// ---- Booking enquiry form ----
+const INQUIRY_OK = {
+  book: '✓ Booking request sent. This does not confirm the week yet: we\'ll email you the rental agreement, usually within a day, and the week is booked once it\'s signed.',
+  question: '✓ Question sent! We\'ll reply by email, usually within a day.'
+};
+function inquiryMode() { return (document.querySelector('input[name="enquiry_type"]:checked') || {}).value || ''; }
+function setInquiryMode(mode) {
+  const r = document.querySelector(`input[name="enquiry_type"][value="${mode}"]`);
+  if (r) r.checked = true;
+  const form = document.getElementById('inquiry-form');
+  form.hidden = !mode;
+  form.dataset.mode = mode;
+  document.getElementById('send-inquiry').textContent = mode === 'question' ? 'Send question' : 'Send booking request';
+  document.getElementById('f-msg').placeholder = mode === 'question' ? 'What would you like to know?' : 'Questions, arrival plans or special requests';
+  document.getElementById('form-note').textContent = '';
+  document.getElementById('form-note').className = 'form-note';
+  if (mode === 'book') updateWeekSummary(); else checkGuests();
+}
+document.querySelectorAll('input[name="enquiry_type"]').forEach(r => r.addEventListener('change', () => setInquiryMode(r.value)));
+const INQUIRY_FIELDS = ['f-name', 'f-email', 'f-phone', 'f-country', 'f-street', 'f-city', 'f-region', 'f-postal'];
+
+// Details of the week picked in the dropdown (from the live sheet, or the static cards as a fallback)
+function weekInfo(v) {
+  if (!v) return null;
+  const ref = (v.match(/^\[([^\]]+)\]/) || [])[1] || '';
+  const l = allListings.find(x => listingFacts(x).weekVal === v);
+  if (l) {
+    const f = listingFacts(l);
+    return { ref, date: f.dateStr, resort: f.resort + (f.loc ? ` (${f.loc})` : ''), meta: f.metaParts.join(' · '), price: f.priceHTML, sleeps: parseInt(f.sleeps, 10) || 0 };
+  }
+  const btn = [...document.querySelectorAll('.inquire-btn[data-week]')].find(b => b.dataset.week === v);
+  const card = btn && btn.closest('.card');
+  if (card) {
+    const meta = (card.querySelector('.card-meta') || {}).textContent || '';
+    return { ref, date: card.querySelector('.card-date').textContent, resort: card.querySelector('.card-resort').textContent, meta,
+      price: (card.querySelector('.card-price') || {}).innerHTML || '', sleeps: parseInt((meta.match(/sleeps (\d+)/) || [])[1], 10) || 0 };
+  }
+  return { ref, date: '', resort: v.replace(/^\[[^\]]+\]\s*/, ''), meta: '', price: '', sleeps: 0 };
+}
+
+function updateWeekSummary() {
+  const box = document.getElementById('f-week-summary');
+  const w = weekInfo(document.getElementById('f-week').value);
+  if (!w) { box.hidden = true; box.innerHTML = ''; checkGuests(); return; }
+  box.innerHTML = `<div class="ws-label">Booking request for</div>
+    <div class="ws-main">${w.ref ? `<span class="ws-ref">${esc(w.ref)}</span>` : ''}<strong>${esc(w.date)}</strong></div>
+    <div class="ws-resort">${esc(w.resort)}</div>
+    ${w.meta ? `<div class="ws-meta">${esc(w.meta)}</div>` : ''}
+    <div class="ws-foot">${w.price ? `<span class="ws-price">${w.price} <span class="per">/ week</span></span>` : ''}${w.ref ? `<a href="${esc(weekUrl(w.ref))}">See this week's details →</a>` : ''}</div>`;
+  box.hidden = false;
+  checkGuests();
+}
+
+function renderKidAges() {
+  const n = parseInt(document.getElementById('f-kids').value, 10) || 0;
+  const grid = document.getElementById('f-kid-ages-grid');
+  const tpl = document.getElementById('kid-age-tpl');
+  const old = [...grid.querySelectorAll('select')].map(s => s.value);
+  grid.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const node = tpl.content.cloneNode(true);
+    node.querySelector('.kid-n').textContent = i + 1;
+    const sel = node.querySelector('select');
+    sel.id = 'f-kid-age-' + (i + 1);
+    sel.name = 'child_' + (i + 1) + '_age';
+    if (old[i]) sel.value = old[i];
+    grid.appendChild(node);
+  }
+  document.getElementById('f-kid-ages').hidden = n === 0;
+  checkGuests();
+}
+
+// Warns (and blocks sending) when the party is bigger than the villa sleeps
+function checkGuests() {
+  const warn = document.getElementById('f-guest-warn');
+  const w = weekInfo(document.getElementById('f-week').value);
+  const total = (parseInt(document.getElementById('f-adults').value, 10) || 0) + (parseInt(document.getElementById('f-kids').value, 10) || 0);
+  const over = inquiryMode() === 'book' && w && w.sleeps && total > w.sleeps;
+  warn.hidden = !over;
+  warn.textContent = over ? `This villa sleeps ${w.sleeps}, including children and babies. You've entered ${total} guests. Please check the numbers, or email us if you'd like to ask about it.` : '';
+  return !over;
+}
+
+function applyWeekParam() {
+  const params = new URLSearchParams(location.search);
+  const ref = (params.get('week') || '').trim().toUpperCase();
+  const type = params.get('type') === 'question' ? 'question' : 'book';
+  if (!ref && !params.get('type')) return;
+  setInquiryMode(type);
+  if (!ref) { document.getElementById('contact').scrollIntoView({ block: 'start' }); return; }
+  const sel = document.getElementById('f-week');
+  const opt = [...sel.options].find(o => o.value.toUpperCase().startsWith('[' + ref + ']'));
+  if (opt) { sel.value = opt.value; updateWeekSummary(); }
+  document.getElementById('contact').scrollIntoView({ block: 'start' });
+}
+
+document.getElementById('f-week').addEventListener('change', updateWeekSummary);
+document.getElementById('f-kids').addEventListener('change', renderKidAges);
+document.getElementById('f-adults').addEventListener('change', checkGuests);
+
 function sendInquiry() {
-  const name = document.getElementById('f-name').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const week = document.getElementById('f-week').value;
-  const msg = document.getElementById('f-msg').value.trim();
+  const val = id => document.getElementById(id).value.trim();
   const note = document.getElementById('form-note');
-  if (!checkForm('f', note, '✓ Your inquiry has been sent! We\'ll be in touch soon.')) return;
+  const mode = inquiryMode();
+  const week = val('f-week');
+  if (mode === 'question') { sendQuestion(val, note, week); return; }
+  if (!week) { formError(note, 'Please choose the week you\'d like to book.', 'f-week'); return; }
+  if (!checkForm('f', note, INQUIRY_OK.book)) return;
+  const phone = val('f-phone');
+  if (phone.replace(/\D/g, '').length < 7) { formError(note, 'Please enter a telephone number we can reach you on.', 'f-phone'); return; }
+  const addr = [['f-street', 'street address'], ['f-city', 'city'], ['f-region', 'province or state'], ['f-postal', 'postal or ZIP code'], ['f-country', 'country']];
+  for (const [id, label] of addr) if (!val(id)) { formError(note, `Please enter your ${label}.`, id); return; }
+  const adults = parseInt(val('f-adults'), 10) || 0;
+  if (!adults) { formError(note, 'Please tell us how many adults are coming.', 'f-adults'); return; }
+  const kids = parseInt(val('f-kids'), 10) || 0;
+  const ageSels = [...document.querySelectorAll('#f-kid-ages-grid select')];
+  const missing = ageSels.find(s => !s.value);
+  if (missing) { formError(note, 'Please choose an age for each child.', missing.id); return; }
+  if (!checkGuests()) { formError(note, document.getElementById('f-guest-warn').textContent, 'f-adults'); return; }
+  const pay = document.querySelector('input[name="payment"]:checked');
+  if (!pay) { formError(note, 'Please choose how you\'d like to pay.'); document.querySelector('input[name="payment"]').focus(); return; }
+
+  const w = weekInfo(week) || {};
+  const ages = ageSels.map(s => s.value);
+  const address = `${val('f-street')}, ${val('f-city')}, ${val('f-region')} ${val('f-postal')}, ${val('f-country')}`;
   const leadId = oaEventId('inquiry');
   const leadCents = oaCentsForWeek(week);
-  submitForm(document.getElementById('send-inquiry'), note,
-    { name, email, week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value },
+  const payload = {
+    _subject: `Booking request ${w.ref || ''} – ${val('f-name')}`.replace(/\s+/g, ' '),
+    enquiry_type: 'Ready to book',
+    week_ref: w.ref || '', week, week_dates: w.date || '', week_resort: w.resort || '',
+    name: val('f-name'), email: val('f-email'), phone,
+    address, street_address: val('f-street'), city: val('f-city'), region: val('f-region'), postal_code: val('f-postal'), country: val('f-country'),
+    adults, children: kids, children_ages: kids ? ages.join(', ') : 'none', total_guests: adults + kids,
+    payment_method: pay.value,
+    message: val('f-msg'), lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
+  };
+  submitForm(document.getElementById('send-inquiry'), note, payload,
     leadCents ? { type: 'customer_action', amount: leadCents, currency: 'USD' } : { type: 'customer_action' },
-    'Send inquiry', '✓ Your inquiry has been sent! We\'ll be in touch soon.', ['f-name', 'f-email', 'f-week', 'f-msg']);
+    'Send booking request', INQUIRY_OK.book, INQUIRY_FIELDS.concat(['f-week', 'f-adults', 'f-msg']));
+}
+
+function sendQuestion(val, note, week) {
+  if (!checkForm('f', note, INQUIRY_OK.question)) return;
+  if (!val('f-msg')) { formError(note, 'Please type your question.', 'f-msg'); return; }
+  const ref = (week.match(/^\[([^\]]+)\]/) || [])[1] || '';
+  const payload = {
+    _subject: `Question${ref ? ' about ' + ref : ''} – ${val('f-name')}`,
+    enquiry_type: 'Question',
+    week_ref: ref, week: week || 'not specified',
+    name: val('f-name'), email: val('f-email'), phone: val('f-phone') || 'not given',
+    message: val('f-msg'), lead_id: oaEventId('question'), chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
+  };
+  submitForm(document.getElementById('send-inquiry'), note, payload, { type: 'customer_action' },
+    'Send question', INQUIRY_OK.question, ['f-name', 'f-email', 'f-phone', 'f-msg', 'f-week']);
+}
+// After a successful send, also reset the parts submitForm doesn't know about
+function resetInquiryExtras() {
+  document.getElementById('f-kids').value = '0';
+  renderKidAges();
+  document.querySelectorAll('input[name="payment"]').forEach(r => { r.checked = false; });
+  updateWeekSummary();
 }
 
 function sendRequest() {
