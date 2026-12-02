@@ -716,6 +716,8 @@
   .contact .sub a { color: #FFFFFF; font-weight: 800; overflow-wrap: anywhere; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
   .form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800; }
+  .form-grid label.optin { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .form-grid label.optin input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #EDB443; }
   .form-grid .full { grid-column: 1 / -1; }
   .form-grid input, .form-grid select, .form-grid textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #1A1A1A; background: #FFFFFF; color: #1A1A1A; }
   .form-grid textarea { resize: vertical; }
@@ -1179,11 +1181,12 @@
 
       <label class="full"><span class="lbl"><span class="book-only">Anything else?</span><span class="question-only">Your question<span class="req" aria-hidden="true">*</span></span></span><textarea id="f-msg" name="message" rows="4" placeholder="Questions, arrival plans or special requests"></textarea></label>
       <div class="not-booked full book-only" role="note"><strong>This is a booking request, not a confirmed booking.</strong> Your week is only booked once you've signed our rental agreement (the 50% deposit is due when you sign). Until then the week stays open to other guests, so we'll send the agreement quickly.</div>
+      <label class="optin full"><input type="checkbox" id="f-optin" name="marketing_opt_in" value="Yes" /><span>Yes, email me occasional offers on future weeks. You can unsubscribe at any time.</span></label>
       <input type="text" id="f-hp" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="button" class="send-btn full" id="send-inquiry" onclick="sendInquiry()">Send booking request</button>
     </div>
     <p class="form-note" id="form-note" role="status"></p>
-    <p class="form-privacy">We only use your details to reply to you and arrange your booking. See our <a href="/privacy.html">privacy policy</a>.</p>
+    <p class="form-privacy">We use your details to reply to you and arrange your booking, and only send you offers if you tick the box. See our <a href="/privacy.html">privacy policy</a>.</p>
 
     <hr class="divider" />
 
@@ -1204,6 +1207,7 @@
       </select></label>
       <label class="full">Preferred week or dates<input type="text" id="r-week" name="week" placeholder="e.g. first week of March 2027" /></label>
       <label class="full">Message<textarea id="r-msg" name="message" rows="3" placeholder="Any flexibility on dates, villa size, or other details?"></textarea></label>
+      <label class="optin full"><input type="checkbox" id="r-optin" name="marketing_opt_in" value="Yes" /><span>Yes, email me occasional offers on future weeks. You can unsubscribe at any time.</span></label>
       <input type="text" id="r-hp" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     </div>
     <button type="button" class="send-btn" id="send-request" onclick="sendRequest()">Send request</button>
@@ -1538,6 +1542,8 @@ function submitForm(btn, note, payload, leadData, idleText, okText, clearIds) {
       note.textContent = okText;
       clearIds.forEach(id => document.getElementById(id).value = '');
       if (btn.id === 'send-inquiry') resetInquiryExtras();
+      const optin = document.getElementById(btn.id === 'send-inquiry' ? 'f-optin' : 'r-optin');
+      if (optin) optin.checked = false;
     } else {
       note.className = 'form-note err';
       note.textContent = data.error || 'Something went wrong. Please email us directly at ourextraweeks@gmail.com.';
@@ -1688,7 +1694,7 @@ function sendInquiry() {
     address, street_address: val('f-street'), city: val('f-city'), region: val('f-region'), postal_code: val('f-postal'), country: val('f-country'),
     adults, children: kids, children_ages: kids ? ages.join(', ') : 'none', total_guests: adults + kids,
     payment_method: pay.value,
-    message: val('f-msg'), lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
+    message: val('f-msg'), marketing_opt_in: document.getElementById('f-optin').checked ? 'Yes' : 'No', lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
   };
   submitForm(document.getElementById('send-inquiry'), note, payload,
     leadCents ? { type: 'customer_action', amount: leadCents, currency: 'USD' } : { type: 'customer_action' },
@@ -1704,7 +1710,7 @@ function sendQuestion(val, note, week) {
     enquiry_type: 'Question',
     week_ref: ref, week: week || 'not specified',
     name: val('f-name'), email: val('f-email'), phone: val('f-phone') || 'not given',
-    message: val('f-msg'), lead_id: oaEventId('question'), chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
+    message: val('f-msg'), marketing_opt_in: document.getElementById('f-optin').checked ? 'Yes' : 'No', lead_id: oaEventId('question'), chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('f-hp').value
   };
   submitForm(document.getElementById('send-inquiry'), note, payload, { type: 'customer_action' },
     'Send question', INQUIRY_OK.question, ['f-name', 'f-email', 'f-phone', 'f-msg', 'f-week']);
@@ -1727,7 +1733,7 @@ function sendRequest() {
   if (!checkForm('r', note, '✓ Your request has been sent! We\'ll check availability and get back to you.')) return;
   const leadId = oaEventId('request');
   submitForm(document.getElementById('send-request'), note,
-    { type: 'Resort & week request', name, email, resort: resort || 'Not specified', week: week || 'Not specified', message: msg, lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('r-hp').value },
+    { type: 'Resort & week request', name, email, resort: resort || 'Not specified', week: week || 'Not specified', message: msg, marketing_opt_in: document.getElementById('r-optin').checked ? 'Yes' : 'No', lead_id: leadId, chatgpt_click_ref: oaClickRef() || 'none', _gotcha: document.getElementById('r-hp').value },
     { type: 'customer_action' },
     'Send request', '✓ Your request has been sent! We\'ll check availability and get back to you.', ['r-name', 'r-email', 'r-resort', 'r-week', 'r-msg']);
 }
