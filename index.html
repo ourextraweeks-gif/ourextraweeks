@@ -626,6 +626,10 @@
   .deal-banner span { font-size: 18px; font-weight: 900; color: #1A1A1A; background: #F6D365; border: 2px solid #1A1A1A; border-radius: 999px; padding: 4px 14px; }
   .soldout-banner { border: 2px solid #1A1A1A; border-radius: 10px; padding: 12px 18px; font-weight: 700; margin-bottom: 16px; }
   .result-count { margin: 0 0 12px; font-weight: 700; color: #4A4A4A; }
+  .season-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 3px solid #1A1A1A; padding-bottom: 6px; margin-top: 18px; }
+  .season-head:first-child { margin-top: 0; }
+  .season-head h3 { margin: 0; font-size: clamp(24px, 5vw, 30px); font-weight: 900; letter-spacing: -0.01em; line-height: 1.15; }
+  .season-head span { font-size: 15px; font-weight: 800; color: #136674; }
   .listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; align-items: start; }
   .card { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 0 rgba(26,26,26,0.18); }
   .card-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 14px 18px; border-bottom: 2px solid #1A1A1A; background-color: #E9D3A1; background-image: repeating-linear-gradient(90deg, rgba(120,80,30,0.10) 0 2px, transparent 2px 11px); }
@@ -948,21 +952,13 @@
   <p class="result-count" id="result-count"></p>
   <div class="listing-grid" id="grid">
 <!-- STATIC-LISTINGS:START -->
+      <div class="season-head" id="season-spring-2027"><h3>Spring 2027</h3><span>3 weeks · Feb – Mar</span></div>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-S1</span></div>
         <div class="card-body">
           <div><div class="card-date">Feb 9 – Feb 16, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Island view · Premium Studio · 1 bath · sleeps 4</div></div>
           <div class="card-foot"><span class="card-price">$2,038<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-S1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Feb 9 – Feb 16, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-S1">More info</a></div>
-        </div>
-      </article>
-      
-      <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D1</span></div>
-        <div class="card-body">
-          <div><div class="card-date">Jul 31 – Aug 7, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
-          <div class="card-foot"><span class="card-price">$5,495<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
-          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D1">More info</a></div>
         </div>
       </article>
       <article class="card">
@@ -981,6 +977,17 @@
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D4] The Westin Ka&#x27;anapali Ocean Resort Villas – Mar 20 – Mar 27, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D4">More info</a></div>
         </div>
       </article>
+      <div class="season-head" id="season-summer-2027"><h3>Summer 2027</h3><span>1 week · Jul</span></div>
+      
+      <article class="card">
+        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D1</span></div>
+        <div class="card-body">
+          <div><div class="card-date">Jul 31 – Aug 7, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Ocean view · 2 Bedroom · sleeps 8</div></div>
+          <div class="card-foot"><span class="card-price">$5,495<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
+          <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D1] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 31 – Aug 7, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D1">More info</a></div>
+        </div>
+      </article>
+      <div class="season-head" id="season-xmas-2027"><h3>Christmas &amp; New Year 2027–28</h3><span>6 weeks · Dec</span></div>
       <article class="card">
         <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#D8435B" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D8</span></div>
         <div class="card-body">
@@ -1290,7 +1297,7 @@ let activeFilters = { dest: 'all', month: 'all', resort: 'all' };
 
 async function loadListings() {
   try {
-    allListings = (await fetchSheets()).filter(isAvailable);
+    allListings = (await fetchSheets()).filter(isAvailable).sort(byStartDate);
   } catch (e) {
     // Keep the static copy of the listings that is already on the page.
     if (document.querySelector('#grid article.card')) { applyWeekParam(); return; }
@@ -1397,7 +1404,10 @@ function render() {
     return;
   }
 
-  grid.innerHTML = visible.map(cardHTML).join('');
+  // With "All" months picked, split the weeks into season sections (Spring, Summer, Christmas & New Year)
+  grid.innerHTML = activeFilters.month === 'all'
+    ? groupBySeason(visible).map(g => seasonHeadHTML(g) + g.items.map(cardHTML).join('')).join('')
+    : visible.map(cardHTML).join('');
 }
 
 // Listing card. "More info" opens the week's own page (/week.html?ref=…).
