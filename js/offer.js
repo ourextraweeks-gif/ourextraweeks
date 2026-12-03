@@ -42,6 +42,7 @@
   .offer-msg.err { color: #B3261E; }
   .offer-fine { margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: #4A4A4A; }
   .offer-fine a { color: inherit; }
+  .offer-fine strong { color: #17798A; font-weight: 900; }
   .offer-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .offer-done h2 { margin: 6px 0 8px; font-size: 26px; font-weight: 900; line-height: 1.2; }
   .offer-done p { margin: 0 0 14px; font-size: 16px; }
