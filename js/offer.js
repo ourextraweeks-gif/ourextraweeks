@@ -46,7 +46,8 @@
   .offer-done h2 { margin: 6px 0 8px; font-size: 26px; font-weight: 900; line-height: 1.2; }
   .offer-done p { margin: 0 0 14px; font-size: 16px; }
   .offer-done .offer-fine { margin-top: 18px; }
-  .offer-exp { background: #FFF6DD; border: 2px solid #1A1A1A; border-radius: 10px; padding: 8px 12px; }
+  .offer-exp { background: #FFF6DD; border: 2px solid #17798A; border-radius: 10px; padding: 10px 14px; color: #17798A; font-weight: 800; }
+  .offer-exp strong { font-weight: 900; font-size: 1.15em; }
   .offer-box:focus { outline: none; }
   .offer-note { grid-column: 1 / -1; background: #FFF6DD; border: 2px solid #1A1A1A; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .offer-backdrop, .offer-box { transition: none; } }
