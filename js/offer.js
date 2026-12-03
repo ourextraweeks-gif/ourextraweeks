@@ -46,12 +46,24 @@
   .offer-done h2 { margin: 6px 0 8px; font-size: 26px; font-weight: 900; line-height: 1.2; }
   .offer-done p { margin: 0 0 14px; font-size: 16px; }
   .offer-done .offer-fine { margin-top: 18px; }
+  .offer-exp { background: #FFF6DD; border: 2px solid #1A1A1A; border-radius: 10px; padding: 8px 12px; }
   .offer-box:focus { outline: none; }
   .offer-note { grid-column: 1 / -1; background: #FFF6DD; border: 2px solid #1A1A1A; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .offer-backdrop, .offer-box { transition: none; } }
   `;
 
-  const FINE = 'US$100 off one week, on your first direct booking with us made with this email address within 12 months of signing up. Can\'t be combined with other offers or sale prices, and doesn\'t apply to bookings made through other websites. No cash value. See our <a href="/privacy.html">privacy policy</a>. Our Extra Weeks, ourextraweeks@gmail.com.';
+  const FINE = 'US$100 off one week, on your first direct booking with us made with this email address <strong>within 12 months of signing up</strong>. Can\'t be combined with other offers or sale prices, and doesn\'t apply to bookings made through other websites. No cash value. See our <a href="/privacy.html">privacy policy</a>. Our Extra Weeks, ourextraweeks@gmail.com.';
+
+  // Expiry = same month and day, one year later (Feb 29 -> Feb 28).
+  function expiryFrom(t) {
+    const d = new Date(t);
+    const e = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate());
+    if (e.getMonth() !== d.getMonth()) e.setDate(0);
+    return e;
+  }
+  const fmtDate = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const expiryText = () => { const s = saved(); return s && s.t ? fmtDate(expiryFrom(s.t)) : ''; };
 
   let backdrop = null, lastFocus = null, shown = false;
 
@@ -147,6 +159,7 @@
       <p class="offer-kicker">You're on the list</p>
       <h2>Your US$100 off is saved</h2>
       <p>It comes off when you book any week direct with us using <strong>${esc(email || 'your email')}</strong>. We'll take it off the price on your rental agreement.</p>
+      <p class="offer-exp">Use it by <strong>${esc(expiryText())}</strong>.</p>
       <button type="button" class="offer-go">See available weeks</button>
       <p class="offer-fine">${FINE}</p>`;
     body.querySelector('.offer-go').addEventListener('click', () => {
@@ -170,6 +183,8 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'offer-msg err'; msg.textContent = 'Please enter a valid email address.'; form.email.focus(); return; }
     if (!form.consent.checked) { msg.className = 'offer-msg err'; msg.textContent = 'Please tick the box so we can email you your credit.'; form.consent.focus(); return; }
     if (form._gotcha.value) { store.set({ state: 'signed', t: Date.now(), email }); showDone(email); return; } // bot: pretend
+    const now = Date.now();
+    const exp = expiryFrom(now);
     btn.disabled = true; btn.textContent = 'Saving…';
     fetch(FORM_URL, {
       method: 'POST',
@@ -181,8 +196,10 @@
         name: name || 'not given',
         email,
         marketing_opt_in: 'Yes',
-        offer: 'US$100 off first direct booking (12 months from sign-up)',
-        signed_up: new Date().toISOString().slice(0, 10),
+        offer: 'US$100 off first direct booking',
+        signed_up: isoDate(new Date(now)),
+        expires: isoDate(exp),
+        expires_text: fmtDate(exp),
         page: location.pathname + location.search,
         _gotcha: ''
       })
@@ -190,7 +207,7 @@
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok) throw new Error((data && data.error) || 'failed');
-        store.set({ state: 'signed', t: Date.now(), email });
+        store.set({ state: 'signed', t: now, email });
         track('offer_signup');
         showDone(email);
         const go = backdrop.querySelector('.offer-go');
@@ -214,7 +231,7 @@
     const note = document.createElement('div');
     note.id = 'offer-note';
     note.className = 'offer-note book-only';
-    note.textContent = `Your US$100 off is saved for ${s.email}. Book with that email and we'll take it off your price.`;
+    note.textContent = `Your US$100 off is saved for ${s.email} until ${expiryText()}. Book with that email and we'll take it off your price.`;
     anchor.parentNode.insertBefore(note, anchor);
   }
 
