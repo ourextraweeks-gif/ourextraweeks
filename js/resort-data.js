@@ -34,6 +34,24 @@ const ROOM_DETAILS = {
    "Lanai with a small table and chairs",
    "Free Wi-Fi"
   ],
+  "north|studio|oceanfront": [
+   "Premium studio: king bed and a sofa sitting area in one room, sleeps 4",
+   "Bathroom with a whirlpool tub and a separate shower",
+   "Kitchenette for light cooking",
+   "Washer and dryer in the studio",
+   "Lanai with a small table and chairs",
+   "Free Wi-Fi",
+   "Parking: the resort charges about US$35 per day for this reservation (the free owners' self-parking doesn't apply), paid to the resort"
+  ],
+  "north|studio|oceanview": [
+   "Premium studio: king bed and a sofa sitting area in one room, sleeps 4",
+   "Bathroom with a whirlpool tub and a separate shower",
+   "Kitchenette for light cooking",
+   "Washer and dryer in the studio",
+   "Lanai with a small table and chairs",
+   "Free Wi-Fi",
+   "Parking: the resort charges about US$35 per day for this reservation (the free owners' self-parking doesn't apply), paid to the resort"
+  ],
   "pv|1br": [
    "1-bedroom oceanfront suite, 1,545 sq ft",
    "King bed plus a sofa bed in the living room, sleeps 4",
