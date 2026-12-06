@@ -667,6 +667,7 @@
   .story p { margin: 0 0 12px; font-weight: 600; color: #2A2A2A; }
   .story p:last-of-type { margin-bottom: 0; }
   .story-more { display: none; }
+  .request-open { display: none; }
 
   /* Listings */
   .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
@@ -854,6 +855,9 @@
     .notes { gap: 8px; margin-top: 8px; }
     .note { padding: 12px 14px; font-size: 14px; line-height: 1.45; }
     .request-note { font-size: 14px; padding: 10px 14px; }
+    .request-open { display: inline-flex; align-items: center; margin-top: 0; }
+    .contact:not(.req-open) .request-body { display: none; }
+    .contact.req-open .request-open { display: none; }
     /* Stickers: one swipeable row on phones instead of a tall stack */
     .resorts { margin-top: 36px; }
     .kicker { margin-bottom: 4px; }
@@ -1284,6 +1288,8 @@
 
     <h2 id="request">Don't see your dates?</h2>
     <p class="sub">Tell us the resort and week you'd like, and we'll see what we can do.</p>
+    <button type="button" class="send-btn request-open" id="request-open" aria-expanded="false" aria-controls="request-body">Request your dates</button>
+    <div class="request-body" id="request-body">
     <p class="request-note">We typically secure our weeks about a year in advance, so we can't always promise a specific date, but we'll check availability for the week you have in mind.</p>
     <div class="form-grid">
       <label>Name<input type="text" id="r-name" name="name" autocomplete="name" /></label>
@@ -1304,6 +1310,7 @@
     </div>
     <button type="button" class="send-btn" id="send-request" onclick="sendRequest()">Send request</button>
     <p class="form-note" id="request-note-msg" role="status"></p>
+    </div>
   </section>
 </div>
 
@@ -1865,6 +1872,18 @@ function sendRequest() {
     { type: 'customer_action' },
     'Send request', '✓ Your request has been sent! We\'ll check availability and get back to you.', ['r-name', 'r-email', 'r-resort', 'r-week', 'r-msg']);
 }
+
+// ---- "Don't see your dates?" form: on phones it stays closed until asked for ----
+function openRequestForm(focus) {
+  const c = document.querySelector('.contact');
+  if (!c || c.classList.contains('req-open')) return;
+  c.classList.add('req-open');
+  document.getElementById('request-open').setAttribute('aria-expanded', 'true');
+  if (focus) setTimeout(() => document.getElementById('r-name').focus({ preventScroll: true }), 300);
+}
+document.getElementById('request-open').addEventListener('click', () => openRequestForm(true));
+document.addEventListener('click', e => { if (e.target.closest('a[href="#request"]')) openRequestForm(false); });
+if (location.hash === '#request') openRequestForm(false);
 
 loadListings();
 </script>
