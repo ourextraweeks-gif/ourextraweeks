@@ -706,8 +706,13 @@
   .was-price .cur { font-size: inherit; font-weight: inherit; }
   .was-price { font-size: 16px; font-weight: 700; color: #6B6B6B; text-decoration: line-through; }
   .promo-badge { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; background: #CC3D55; border: 1.5px solid #1A1A1A; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
-  .of-sticker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px; padding: 3px 13px 3px 6px; font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; background-color: #17798A; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.10) 0 3px, transparent 3px 9px); border: 2px solid #1A1A1A; border-radius: 999px; box-shadow: 2px 3px 0 #1A1A1A; }
-  .of-sticker svg { flex: none; }
+  /* Oceanfront seal: round sun-and-waves stamp on the right of the card header */
+  .card-band.has-seal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 2px; }
+  .card-band.has-seal .card-place { grid-column: 1; grid-row: 1; }
+  .card-band.has-seal .card-ref { grid-column: 1; grid-row: 2; }
+  .of-seal { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; margin: -4px 0 -6px; }
+  .of-ring { width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 2px solid #1A1A1A; box-shadow: 0 2px 0 #1A1A1A; display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+  .of-word { margin-top: 3px; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; color: #1A1A1A; }
   .avail-badge { margin-left: auto; font-size: 13px; font-weight: 800; color: #2F5E12; background: #E4F0D6; border: 1.5px solid #2F5E12; border-radius: 999px; padding: 2px 10px; align-self: center; }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .inquire-btn, .more-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; border: 2px solid #1A1A1A; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; }
@@ -850,6 +855,9 @@
     .soldout-banner { font-size: 14px; line-height: 1.45; padding: 10px 14px; margin-bottom: 12px; }
     .listing-grid { gap: 14px; }
     .card-band { padding: 10px 14px; }
+    .card-band.has-seal { column-gap: 8px; }
+    .card-band.has-seal .card-place { font-size: clamp(14px, 4.2vw, 17px); letter-spacing: 0.03em; gap: 6px; }
+    .of-word { letter-spacing: 0.04em; }
     .card-body { padding: 14px; gap: 10px; }
     .card-date { font-size: 20px; }
     .card-price { font-size: 26px; }
@@ -1102,9 +1110,9 @@
         </div>
       </article>
       <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D14</span></div>
+        <div class="card-band has-seal"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#EE7B30" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Maui</span><span class="card-ref">Ref: 2027-D14</span><span class="of-seal"><span class="of-ring"><svg width="30" height="24" viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="10" r="7" fill="#F6D365" stroke="#1A1A1A" stroke-width="2.5"/><path d="M3 20 q3.75 -3 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="of-word">Oceanfront</span></span></div>
         <div class="card-body">
-          <div><div class="of-sticker"><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="-3" r="6" fill="#F6D365" stroke="#1A1A1A" stroke-width="1.8"/><path d="M-11 4 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0 V11 H-11 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>Oceanfront</div><div class="card-date">Jul 10 – Jul 17, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Oceanfront · Premium Studio · 1 bath · sleeps 4</div></div>
+          <div><div class="card-date">Jul 10 – Jul 17, 2027</div><div class="card-resort">The Westin Ka&#x27;anapali Ocean Resort Villas North (Maui)</div><div class="card-meta">Oceanfront · Premium Studio · 1 bath · sleeps 4</div></div>
           <div class="card-foot"><span class="card-price">$3,050<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D14] The Westin Ka&#x27;anapali Ocean Resort Villas North – Jul 10 – Jul 17, 2027">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D14">More info</a></div>
         </div>
@@ -1143,25 +1151,25 @@
         </div>
       </article>
       <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D11</span></div>
+        <div class="card-band has-seal"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D11</span><span class="of-seal"><span class="of-ring"><svg width="30" height="24" viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="10" r="7" fill="#F6D365" stroke="#1A1A1A" stroke-width="2.5"/><path d="M3 20 q3.75 -3 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="of-word">Oceanfront</span></span></div>
         <div class="card-body">
-          <div><div class="of-sticker"><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="-3" r="6" fill="#F6D365" stroke="#1A1A1A" stroke-width="1.8"/><path d="M-11 4 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0 V11 H-11 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>Oceanfront</div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
+          <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D11] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D11">More info</a></div>
         </div>
       </article>
       <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D12</span></div>
+        <div class="card-band has-seal"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D12</span><span class="of-seal"><span class="of-ring"><svg width="30" height="24" viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="10" r="7" fill="#F6D365" stroke="#1A1A1A" stroke-width="2.5"/><path d="M3 20 q3.75 -3 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="of-word">Oceanfront</span></span></div>
         <div class="card-body">
-          <div><div class="of-sticker"><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="-3" r="6" fill="#F6D365" stroke="#1A1A1A" stroke-width="1.8"/><path d="M-11 4 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0 V11 H-11 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>Oceanfront</div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
+          <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 2 Bedroom · sleeps 6</div></div>
           <div class="card-foot"><span class="card-price">$6,700<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D12] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D12">More info</a></div>
         </div>
       </article>
       <article class="card">
-        <div class="card-band"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D13</span></div>
+        <div class="card-band has-seal"><span class="card-place"><svg width="26" height="26" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#8E5BB5" stroke="#1A1A1A" stroke-width="2.5"><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="3.5" fill="#F6D365" stroke="#1A1A1A" stroke-width="2"/></svg>Puerto Vallarta</span><span class="card-ref">Ref: 2027-D13</span><span class="of-seal"><span class="of-ring"><svg width="30" height="24" viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="10" r="7" fill="#F6D365" stroke="#1A1A1A" stroke-width="2.5"/><path d="M3 20 q3.75 -3 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="of-word">Oceanfront</span></span></div>
         <div class="card-body">
-          <div><div class="of-sticker"><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="-3" r="6" fill="#F6D365" stroke="#1A1A1A" stroke-width="1.8"/><path d="M-11 4 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0 V11 H-11 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>Oceanfront</div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 1 Bedroom</div></div>
+          <div><div class="card-date">Dec 25, 2027 – Jan 1, 2028</div><div class="card-resort">Garza Blanca Preserve Resort &amp; Spa (Puerto Vallarta)</div><div class="card-meta">Oceanfront · 1 Bedroom</div></div>
           <div class="card-foot"><span class="card-price">$5,600<span class="cur"> USD</span></span><span class="per">/ week</span><span class="avail-badge">Available</span></div>
           <div class="card-actions"><a class="inquire-btn" href="#contact" data-week="[2027-D13] Garza Blanca Preserve Resort &amp; Spa – Dec 25, 2027 – Jan 1, 2028">Inquire to book</a><a class="more-btn" href="/week.html?ref=2027-D13">More info</a></div>
         </div>
@@ -1578,12 +1586,9 @@ function render() {
     : visible.map(cardHTML).join('');
 }
 
-// Oceanfront sticker for every week whose view (Weeks tab) is Oceanfront
-const OF_ICON = '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="0" cy="-3" r="6" fill="#F6D365" stroke="#1A1A1A" stroke-width="1.8"/><path d="M-11 4 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0 V11 H-11 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-function oceanfrontHTML(l) {
-  const view = String(l['view'] || '').toLowerCase().replace(/[^a-z]/g, '');
-  return view === 'oceanfront' ? `<div class="of-sticker">${OF_ICON}Oceanfront</div>` : '';
-}
+// Oceanfront seal for every week whose view (Weeks tab) is Oceanfront
+const OF_SEAL = '<span class="of-seal"><span class="of-ring"><svg width="30" height="24" viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="10" r="7" fill="#F6D365" stroke="#1A1A1A" stroke-width="2.5"/><path d="M3 20 q3.75 -3 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#17798A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="of-word">Oceanfront</span></span>';
+function isOceanfront(l) { return String(l['view'] || '').toLowerCase().replace(/[^a-z]/g, '') === 'oceanfront'; }
 
 // Listing card. "More info" opens the week's own page (/week.html?ref=…).
 function cardHTML(l) {
@@ -1593,10 +1598,10 @@ function cardHTML(l) {
     const more = f.ref ? `<a class="more-btn" href="${esc(weekUrl(f.ref))}">More info</a>` : '';
     return `
       <div class="card">
-        <div class="card-band"><span class="card-place">${flowerSvg(f.color)}${esc(f.place)}</span>${f.ref ? `<span class="card-ref">Ref: ${esc(f.ref)}</span>` : ''}</div>
+        <div class="card-band${isOceanfront(l) ? ' has-seal' : ''}"><span class="card-place">${flowerSvg(f.color)}${esc(f.place)}</span>${f.ref ? `<span class="card-ref">Ref: ${esc(f.ref)}</span>` : ''}${isOceanfront(l) ? OF_SEAL : ''}</div>
         <div class="card-body">
           <div>
-            ${oceanfrontHTML(l)}<div class="card-date">${esc(f.dateStr)}</div>
+            <div class="card-date">${esc(f.dateStr)}</div>
             <div class="card-resort">${esc(f.resort)}${f.loc ? ` (${esc(f.loc)})` : ''}</div>
             <div class="card-meta">${f.metaParts.map(esc).join(' · ')}</div>${promoBadge}
           </div>
