@@ -665,7 +665,9 @@
   }
   .story { background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 10px; padding: clamp(20px, 4vw, 32px); }
   .story p { margin: 0 0 12px; font-weight: 600; color: #2A2A2A; }
-  .story p:last-child { margin-bottom: 0; }
+  .story p:last-of-type { margin-bottom: 0; }
+  .story-more { display: none; }
+  .request-open { display: none; }
 
   /* Listings */
   .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
@@ -823,6 +825,39 @@
     .brand { font-size: 21px; }
   }
   @media (max-width: 640px) {
+    /* Condensed phone layout: less scrolling */
+    .wide-only { display: none; }
+    .badge { white-space: nowrap; font-size: 12px; padding: 5px 12px; }
+    .hero h1 { margin: 18px 0 12px; }
+    .lead { font-size: 16px !important; line-height: 1.5; }
+    .btns { flex-wrap: nowrap; gap: 10px; margin-top: 20px; }
+    .btns .btn { flex: 1 1 0; min-height: 46px; padding: 0 10px; font-size: clamp(13px, 3.9vw, 15px); white-space: nowrap; }
+    .section { padding-top: 44px; }
+    .filters { gap: 8px; margin-bottom: 14px; }
+    .filter-row > .filter-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -24px; padding: 2px 24px 4px; width: calc(100% + 48px); }
+    .filter-row > .filter-row::-webkit-scrollbar { display: none; }
+    .filter-label { font-size: 12px; }
+    .fbtn { flex: none; min-height: 40px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
+    .soldout-banner { font-size: 14px; line-height: 1.45; padding: 10px 14px; margin-bottom: 12px; }
+    .listing-grid { gap: 14px; }
+    .card-band { padding: 10px 14px; }
+    .card-body { padding: 14px; gap: 10px; }
+    .card-date { font-size: 20px; }
+    .card-price { font-size: 26px; }
+    .story p:not(:first-child) { display: none; }
+    .story.open p { display: block; }
+    .story-more { display: inline-block; margin-top: 10px; padding: 0; background: none; border: 0; color: #136674; font-weight: 800; font-size: 15px; text-decoration: underline; cursor: pointer; }
+    .steps { gap: 8px; }
+    .steps li { gap: 12px; padding: 12px 14px; }
+    .steps .num { width: 32px; height: 32px; font-size: 15px; }
+    .steps .t { font-size: 16px; }
+    .steps .d { font-size: 14px; line-height: 1.45; }
+    .notes { gap: 8px; margin-top: 8px; }
+    .note { padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+    .request-note { font-size: 14px; padding: 10px 14px; }
+    .request-open { display: inline-flex; align-items: center; margin-top: 0; }
+    .contact:not(.req-open) .request-body { display: none; }
+    .contact.req-open .request-open { display: none; }
     /* Stickers: one swipeable row on phones instead of a tall stack */
     .resorts { margin-top: 36px; }
     .kicker { margin-bottom: 4px; }
@@ -870,7 +905,7 @@
     <div class="frame1"></div><div class="frame2"></div>
     <svg class="deco tl" width="240" height="160" viewBox="0 0 240 160" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"><g transform="translate(40 40) scale(1.1)"><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(288)"/><circle r="3"/></g><path d="M120 30 c6 -10 18 -8 16 2 c-2 8 -12 8 -16 -2 Z"/></g></svg>
     <svg class="deco br" width="240" height="160" viewBox="0 0 240 160" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"><g transform="translate(200 120) scale(1.1)"><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-10 -8 -10 -26 0 -30 C10 -26 10 -8 0 0 Z" transform="rotate(288)"/><circle r="3"/></g><path d="M110 120 c-6 -10 -18 -8 -16 2 c2 8 12 8 16 -2 Z"/><path d="M150 60 c-4 -11 -16 -11 -15 -1 c1 8 11 9 15 1 Z"/></g></svg>
-    <div class="badge-row"><span class="badge">Now booking 2027 · 2026 sold out</span></div>
+    <div class="badge-row"><span class="badge">Now booking 2027<span class="wide-only"> · 2026 sold out</span></span></div>
     <figure class="snap hero-snap" style="--tilt: 4deg">
       <img src="img/photos/westin-pool-sunset-760.jpg" width="760" height="570" fetchpriority="high" alt="Sunset through the palm trees over the pool at the Westin Ka'anapali Ocean Resort Villas">
       <figcaption>Ka'anapali pool at sunset</figcaption>
@@ -878,8 +913,8 @@
     <h1>Resort weeks, rented direct from the owners.</h1>
     <p class="lead">One- and two-bedroom villas at Westin and Garza Blanca resorts. We've been renting our extra weeks direct since 2016: no broker fees, and a real person behind every reply.</p>
     <div class="btns">
-      <a class="btn btn-white" href="#listings">Browse 2027 weeks</a>
-      <a class="btn btn-ghost" href="#request">Request your dates</a>
+      <a class="btn btn-white" href="#listings">Browse <span class="wide-only">2027 </span>weeks</a>
+      <a class="btn btn-ghost" href="#request">Request <span class="wide-only">your </span>dates</a>
     </div>
     <section class="resorts" aria-label="Our resorts">
       <p class="kicker">Resorts with weeks available · <span class="kick-wide">tap a sticker to flip it</span><span class="kick-mobile">swipe for more, tap to flip</span></p>
@@ -1133,6 +1168,7 @@
     <p>Over the years, our family and a close group of friends got a little carried away buying timeshare weeks at some genuinely spectacular resorts: Westin Ka'anapali on Maui, Westin Kierland in Scottsdale, and Garza Blanca in Puerto Vallarta, Cancún and Los Cabos. We love every one of them. The problem is, there are only so many weeks in a year.</p>
     <p>Rather than let these weeks sit unused, we rent them out to fellow travellers who want a luxury resort experience without the ownership commitment. You get a stunning one or two bedroom villa at a top-tier resort; we get to feel slightly better about our timeshare habit. Everyone wins.</p>
     <p>We handle the name-change paperwork and reservation transfer ourselves. No third-party broker fees, no markups. You're dealing directly with the owners, so communication is fast and personal.</p>
+    <button type="button" class="story-more" aria-expanded="false" onclick="var s=this.closest('.story'),o=s.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Show less':'Read the rest of our story'">Read the rest of our story</button>
   </div>
   <div class="snaps">
     <figure class="snap snap-narrow" style="--tilt: 3deg">
@@ -1252,6 +1288,8 @@
 
     <h2 id="request">Don't see your dates?</h2>
     <p class="sub">Tell us the resort and week you'd like, and we'll see what we can do.</p>
+    <button type="button" class="send-btn request-open" id="request-open" aria-expanded="false" aria-controls="request-body">Request your dates</button>
+    <div class="request-body" id="request-body">
     <p class="request-note">We typically secure our weeks about a year in advance, so we can't always promise a specific date, but we'll check availability for the week you have in mind.</p>
     <div class="form-grid">
       <label>Name<input type="text" id="r-name" name="name" autocomplete="name" /></label>
@@ -1272,6 +1310,7 @@
     </div>
     <button type="button" class="send-btn" id="send-request" onclick="sendRequest()">Send request</button>
     <p class="form-note" id="request-note-msg" role="status"></p>
+    </div>
   </section>
 </div>
 
@@ -1833,6 +1872,18 @@ function sendRequest() {
     { type: 'customer_action' },
     'Send request', '✓ Your request has been sent! We\'ll check availability and get back to you.', ['r-name', 'r-email', 'r-resort', 'r-week', 'r-msg']);
 }
+
+// ---- "Don't see your dates?" form: on phones it stays closed until asked for ----
+function openRequestForm(focus) {
+  const c = document.querySelector('.contact');
+  if (!c || c.classList.contains('req-open')) return;
+  c.classList.add('req-open');
+  document.getElementById('request-open').setAttribute('aria-expanded', 'true');
+  if (focus) setTimeout(() => document.getElementById('r-name').focus({ preventScroll: true }), 300);
+}
+document.getElementById('request-open').addEventListener('click', () => openRequestForm(true));
+document.addEventListener('click', e => { if (e.target.closest('a[href="#request"]')) openRequestForm(false); });
+if (location.hash === '#request') openRequestForm(false);
 
 loadListings();
 </script>
