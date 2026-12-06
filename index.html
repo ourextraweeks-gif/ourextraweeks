@@ -622,6 +622,8 @@
   .sticker-scale { width: 440px; height: 640px; transform: scale(0.557); transform-origin: top left; }
   .soldout-ribbon { position: absolute; left: -30px; right: -30px; top: 42%; transform: rotate(-24deg); background: #CC3D55; color: #FFFFFF; border: 3px solid #1A1A1A; box-shadow: 0 4px 0 #1A1A1A; text-align: center; padding: 8px 0 7px; font-weight: 900; font-size: 22px; letter-spacing: 0.08em; line-height: 1.1; text-transform: uppercase; pointer-events: none; z-index: 2; }
   .soldout-ribbon small { display: block; font-size: 13px; letter-spacing: 0.14em; }
+  .sticker-dots { display: none; }
+  .kick-mobile { display: none; }
   .count-badge { position: absolute; top: -12px; right: -12px; background: #FFFFFF; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 900; white-space: nowrap; }
   .b-place { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #136674; }
   .b-name { font-size: 15px; font-weight: 900; line-height: 1.2; }
@@ -821,6 +823,17 @@
     .brand { font-size: 21px; }
   }
   @media (max-width: 640px) {
+    /* Stickers: one swipeable row on phones instead of a tall stack */
+    .resorts { margin-top: 36px; }
+    .kicker { margin-bottom: 4px; }
+    .kick-wide { display: none; }
+    .kick-mobile { display: inline; }
+    .sticker-grid { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 18px 20px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sticker-grid::-webkit-scrollbar { display: none; }
+    .sticker-grid .flip { flex: none; scroll-snap-align: start; }
+    .sticker-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0 0; }
+    .sticker-dots button { width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; cursor: pointer; }
+    .sticker-dots button.on { background: #FFFFFF; }
     .deco { display: none; }
     .lead { font-size: 17px; }
     .filter-label { min-width: 0; width: 100%; }
@@ -864,7 +877,7 @@
       <a class="btn btn-ghost" href="#request">Request your dates</a>
     </div>
     <section class="resorts" aria-label="Our resorts">
-      <p class="kicker">Resorts with weeks available · tap a sticker to flip it</p>
+      <p class="kicker">Resorts with weeks available · <span class="kick-wide">tap a sticker to flip it</span><span class="kick-mobile">swipe for more, tap to flip</span></p>
       <div class="sticker-grid">
         <div class="flip" data-resort="kaan" style="--tilt: -2deg">
           <div class="flip-inner">
@@ -983,6 +996,7 @@
           </div>
         </div>
       </div>
+      <div class="sticker-dots" id="sticker-dots" aria-hidden="true"></div>
     </section>
   </header>
 </div>
@@ -1425,7 +1439,35 @@ function updateStickers() {
     }
   });
   document.getElementById('resort-count').textContent = Object.keys(counts).length;
+  buildStickerDots();
 }
+
+// ---- Phone sticker row: dots show which sticker is in view ----
+const stickerRow = document.querySelector('.sticker-grid');
+function visibleStickers() { return Array.from(stickerRow.querySelectorAll('.flip')).filter(el => !el.hidden); }
+function buildStickerDots() {
+  const dots = document.getElementById('sticker-dots');
+  const items = visibleStickers();
+  dots.innerHTML = items.length > 1 ? items.map((_, i) => `<button type="button" tabindex="-1" data-i="${i}"></button>`).join('') : '';
+  syncStickerDots();
+}
+function syncStickerDots() {
+  const items = visibleStickers();
+  const btns = document.querySelectorAll('#sticker-dots button');
+  if (!btns.length) return;
+  const left = stickerRow.scrollLeft;
+  let cur = 0, best = Infinity;
+  items.forEach((el, i) => { const d = Math.abs(el.offsetLeft - stickerRow.offsetLeft - 20 - left); if (d < best) { best = d; cur = i; } });
+  if (left + stickerRow.clientWidth >= stickerRow.scrollWidth - 4) cur = items.length - 1;
+  btns.forEach((b, i) => b.classList.toggle('on', i === cur));
+}
+stickerRow.addEventListener('scroll', () => requestAnimationFrame(syncStickerDots), { passive: true });
+document.getElementById('sticker-dots').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  const el = visibleStickers()[+b.dataset.i];
+  if (el) stickerRow.scrollTo({ left: el.offsetLeft - stickerRow.offsetLeft - 20, behavior: 'smooth' });
+});
+buildStickerDots();
 
 function matches(l) {
   const { dest, month, resort } = activeFilters;
